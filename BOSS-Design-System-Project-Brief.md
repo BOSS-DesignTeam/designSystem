@@ -1798,6 +1798,44 @@ Known gaps against this standard (found in earlier work, not yet fixed):
 
 ---
 
+## Dialog, drawer or page (draft standard, 2026-11-19)
+
+**Status: draft, not yet agreed.** Written from the Check Delivery (Self-Print) review (Figma file
+`2wehH21hyWfRqvMM1E3HvY`, comment 2016251142: "Dialog or drawer for Confirm check payments, follow our
+standards"). There was no written rule, so screens were picked case by case. Review and sign-off is tracked in
+BOPD-3043.
+
+**Dialog** (`boss-dialog`, DS 0.1 Dialog)
+- For a short decision the user must answer before anything else happens: confirm, pick one option, give a reason.
+- Fits without scrolling at 1084px tall. If it needs to scroll, it is a drawer or a page.
+- Buttons sit in the footer, primary on the right. Cancel (not "Back") closes it and changes nothing.
+- May open over a page or over a drawer (one level only: never a dialog over a dialog).
+- Required for anything that moves money or can't be undone, even when started from a drawer, so the final
+  click is never in a spot people press out of habit.
+
+**Drawer** (`boss-drawer`, DS 0.1 Drawer)
+- For viewing or editing one record, or a form with several fields, while the page stays in view.
+- Can scroll. Buttons (Cancel, Save) sit in the drawer header (Back Office interaction rule).
+- Never opens over another drawer; replace its content or open a dialog instead.
+
+**Page**
+- For long or multi-step work, anything people need to link to or bookmark, or a list they work through.
+
+**Applied in Check Delivery (Self-Print):**
+
+| Screen | Choice | Why |
+|---|---|---|
+| Confirm check payments (opened from Pay Invoices) | Dialog | Final payment confirmation, opened from a drawer |
+| Print checks | Dialog | Short summary plus one action; the browser shows the pages (option 5A) |
+| Did these print correctly? / Re-print | Dialog | Single decision |
+| Shipping details, View Details, Pay Invoices | Drawer | One record, beside the table |
+
+Open: Confirm check payments still needs rebuilding on the DS 0.1 Dialog (it is a hand-built frame), centred, with
+"Back" renamed "Cancel". Known DS Dialog gaps: no footer label property and no scroll area, which is fine under this
+rule because a dialog shouldn't scroll.
+
+---
+
 ## Open questions / future work
 
 - ~~Add `/85` tint primitives for red and green to enable distinct danger/success subtle-hover states~~ — moot: Neutral/Success/Warning variants dropped from Button 2026-07-13 (see Button component section)
