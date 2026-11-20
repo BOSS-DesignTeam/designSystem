@@ -1,3 +1,7 @@
+## Names
+When Steve says "Liz" he means **Liz Cole** (design system reviewer; Figma pages are tagged "Reviewed by Liz" /
+"Pending Review by Liz").
+
 ## Code-synced references
 `tokens.json` (token values exported from RestaurantUI SCSS) and `manifest.json` (component index +
 real tag names) in this folder are the first stop for token values and component names. Details and

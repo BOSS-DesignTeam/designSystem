@@ -472,6 +472,16 @@ build log and does not reflect current section order.
   component section below.
 - `4754:162` Radio Group (Steve) — added 2026-09-29, third page in the Base Components section, see
   Radio Group component section below.
+- `5689:2` Radio Group Brand Blue (Steve | Pending Review by Liz Cole) — added 2026-11-19, right after
+  Radio Group (Steve). **Proposal, not in the library.** Copies of Radio (`5689:3`), Radio Button (`5689:22`)
+  and Radio Group (`5689:35`) recoloured to brand blue because orange `#fa9016` (2.32:1) and the pale
+  `border/default` unchecked ring (1.43:1) fail 3:1 non-text contrast [1.4.11]. Checked ring/dot →
+  `color/border/brand` + `color/bg/brand/default`; selected Radio Button fill likewise with
+  `color/text/button/on-fill` label; unchecked borders → `gray/55` primitive (4.67:1, bound directly so the Color
+  collection is untouched). Reverses the 2026-10-07 "orange/50 wins" ruling (Steve's decision, 2026-11-19).
+  The page holds a review note for Liz Cole and a current-vs-proposed comparison. The originals
+  (`771:432`, `4754:176`, `4754:381`) are unchanged. **Pending Liz's review:** adopt, then add
+  `color/border/control` (Light gray/55, Dark gray/60), rebind, decide Switch (still orange), update code (BOPD-1041).
 - `5012:162` File Upload (Steve) — added 2026-10-07, placed right after Radio Group, which now sits in
   the "--- Ready to be Picked Up ---" section (not Base Components). See File Upload component section below.
 - `5027:162` BOSS Table (Steve) — added 2026-10-07 in the "--- WOrK In Progress ---" section. See BOSS
