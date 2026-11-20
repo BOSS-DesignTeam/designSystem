@@ -482,6 +482,13 @@ build log and does not reflect current section order.
   The page holds a review note for Liz Cole and a current-vs-proposed comparison. The originals
   (`771:432`, `4754:176`, `4754:381`) are unchanged. **Pending Liz's review:** adopt, then add
   `color/border/control` (Light gray/55, Dark gray/60), rebind, decide Switch (still orange), update code (BOPD-1041).
+  **Same day, second pass (Steve):** Radio Group copy takes 2–8 items. Option 1 and `Last Option` always show (so
+  the Button appearance keeps its rounded ends, which are set per instance); `With Option 2`–`With Option 7`
+  booleans toggle the middle options, default 3 items. All three copies got a `Color` variant axis (Brand Blue
+  default, Orange = current library look, comparison only; Orange fails 1.4.11 and is to be removed on approval).
+  Radio Group is now 16 variants. Gotchas hit: cloning variants inside a set dropped the clones'
+  `componentPropertyReferences` (Radio Button `Label` text and `Focused` ring); `setProperties` on nested instances
+  dropped their visibility refs; both were re-applied and verified. An "Item count examples" frame shows 2, 8, 5 and 4 items.
 - `5012:162` File Upload (Steve) — added 2026-10-07, placed right after Radio Group, which now sits in
   the "--- Ready to be Picked Up ---" section (not Base Components). See File Upload component section below.
 - `5027:162` BOSS Table (Steve) — added 2026-10-07 in the "--- WOrK In Progress ---" section. See BOSS
