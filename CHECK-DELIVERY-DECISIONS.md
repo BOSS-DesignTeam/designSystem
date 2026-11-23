@@ -39,8 +39,11 @@ the US Mail dialog (234:8690), but it didn't match it. Now:
 - The five address fields (Deliver to, Attention, Phone, Address, Delivery instructions) are hidden and replaced
   by a read-only "Ship to" summary with a Plain Small "Edit" button. The speed dropdown stays.
 - The dialog hugs its content: 894px, at y32 like 234:8690. The dismiss areas are refitted.
-- Not designed yet: what Edit opens. It needs an expanded state with the fields (fits at about 1000px now
-  that the table is gone), or a small edit dialog. Edit has no prototype link.
+- Edit expands the fields in place (Steve, 2026-11-23). The new frame 326:10169 "OVERLAY Confirm check payments –
+  FedEx, editing ship-to" (page 10, x11140 y3900) is a copy of 234:8760 with the summary hidden and the five
+  fields shown. The dialog is 1024px tall and still fits the 1084px frame. Edit in 234:8760 opens it (on click,
+  swap overlay). The copy keeps its other links: Self-Print to 234:8607, USPS to 234:8690, Confirm and pay to
+  234:1514. There is no collapse back: edits apply to this payment only, and the fields stay open.
 - Old layers are hidden, not deleted: 234:8766 (table), 234:8789, 234:8792, 234:8795 (fields).
 
 ## 2026-11-19
