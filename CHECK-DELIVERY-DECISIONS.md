@@ -29,8 +29,19 @@ are now reordered. Each card keeps its own selection state, and the cards have n
   pre-filled and rarely changed, side by side doesn't fit (~650px of labels in ~600px), and stacked buttons
   would add ~64px to dialogs that are already too tall. The settings drawer, where the default is chosen,
   uses radios.
-- Open: the confirm dialog with FedEx selected (234:8760) runs past its 1084px frame. It needs splitting or a
-  collapsed address summary before anything else is added.
+
+**Confirm check payments, FedEx (234:8760) now fits without scrolling.** It was fixed at 1004px, clipping content
+that ran to 1217px, so the footer buttons were cut off entirely. It's the screen you reach by clicking FedEx on
+the US Mail dialog (234:8690), but it didn't match it. Now:
+- The payments table is hidden. The subtitle, the "Pre-selected from your AP check delivery settings…" note and the
+  primary button ("Confirm and pay", was "Submit payment") match 234:8690, so switching carriers no longer jumps
+  the layout.
+- The five address fields (Deliver to, Attention, Phone, Address, Delivery instructions) are hidden and replaced
+  by a read-only "Ship to" summary with a Plain Small "Edit" button. The speed dropdown stays.
+- The dialog hugs its content: 894px, at y32 like 234:8690. The dismiss areas are refitted.
+- Not designed yet: what Edit opens. It needs an expanded state with the fields (fits at about 1000px now
+  that the table is gone), or a small edit dialog. Edit has no prototype link.
+- Old layers are hidden, not deleted: 234:8766 (table), 234:8789, 234:8792, 234:8795 (fields).
 
 ## 2026-11-19
 
