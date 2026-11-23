@@ -8,7 +8,8 @@ comments and review, newest first.
 **Row Print and Re-print buttons are Plain on page 1 (Steve).** In all 16 "Runs table" instances on page 1
 (starting from 41:1244), 80 row buttons (32 Print, 48 Re-print) switched from Appearance=outlined to plain.
 Label, icon, width (102px) and prototype links are unchanged (read back). Buttons in dialogs and drawers were not
-touched. The page 10 prototype tables still use outlined.
+touched. Page 10 followed the same day: 40 row buttons (16 Print, 24 Re-print) in the tables of 8 Shipping and
+Checks frames, same checks, all links kept.
 
 **Callouts use Appearance=Outlined everywhere (Steve).** All 32 Callout instances in the file were Filled; all
 are now Outlined, with Intent, message and other properties unchanged (read back after the switch):
