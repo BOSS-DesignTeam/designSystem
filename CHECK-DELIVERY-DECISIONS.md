@@ -25,7 +25,15 @@ are now reordered. Each card keeps its own selection state, and the cards have n
 - Radio Group has a fixed 3 options. For the 2-option carrier group, Option 3 is hidden and Option 2's right
   corners are bound to the same radius variable as Option 1's left corners. A DS gap: the library group should
   support 2 options (the brand blue proposal copy had a 2–8 item count).
-- **The FedEx speed dropdown stays in the confirm and re-print dialogs** (Steve, 2026-11-23). There the speed is
+- **Update, same day: FedEx shipping speed is a dropdown everywhere** (Steve: "change all shipping speed to the
+  drop down treatment"). In the 4 settings drawers (page 2: 2:126, 223:240; page 10: 234:7657, 234:7767) the
+  vertical Radio Group is replaced by the same DS Single Select the dialogs use (label "Shipping speed (charged
+  once per shipment)", value "FedEx 2Day – $18.00", Required and help text off), plus the "Prices are placeholders
+  pending Finance confirmation." caption. The Radio Groups and old label text are hidden, not deleted. The
+  carrier choice (USPS / FedEx) stays a side-by-side Radio Group. The entry below is superseded.
+- Flag (from screenshots, not measured): the Single Select's border is much lighter than the text inputs'
+  borders next to it. It may fail WCAG 1.4.11 (3:1 for control boundaries). Check it in the Phase 4 audit.
+- ~~**The FedEx speed dropdown stays in the confirm and re-print dialogs** (Steve, 2026-11-23).~~ There the speed is
   pre-filled and rarely changed, side by side doesn't fit (~650px of labels in ~600px), and stacked buttons
   would add ~64px to dialogs that are already too tall. The settings drawer, where the default is chosen,
   uses radios.
