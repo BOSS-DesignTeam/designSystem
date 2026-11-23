@@ -489,6 +489,9 @@ build log and does not reflect current section order.
   Radio Group is now 16 variants. Gotchas hit: cloning variants inside a set dropped the clones'
   `componentPropertyReferences` (Radio Button `Label` text and `Focused` ring); `setProperties` on nested instances
   dropped their visibility refs; both were re-applied and verified. An "Item count examples" frame shows 2, 8, 5 and 4 items.
+  **2026-11-23 (Steve):** Orange removed from all three copies (16 variants deleted) and the one-value `Color` axis
+  dropped, so the copies' variant API matches the originals again (Radio Group back to 8 variants). The 4-item
+  example was repointed to brand blue first. The "Current vs proposed" panel still shows the library's orange for reference.
 - `5012:162` File Upload (Steve) — added 2026-10-07, placed right after Radio Group, which now sits in
   the "--- Ready to be Picked Up ---" section (not Base Components). See File Upload component section below.
 - `5027:162` BOSS Table (Steve) — added 2026-10-07 in the "--- WOrK In Progress ---" section. See BOSS
