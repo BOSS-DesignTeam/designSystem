@@ -1244,6 +1244,13 @@ for design team confirmation — if that live hover behavior should be preserved
 as a dev-side CSS rule outside the design system rather than as a Figma variant, but that's a call
 for whoever owns `boss-checkbox`, not something to assume here.
 
+**Updated 2026-11-23 (Steve): brand blue, matching Radio and Switch.** Checked and Indeterminate box fill
+(`447:283`, `447:295`) moved from `color/bg/warning/default` (the warning orange, 2.32:1 with the white check)
+to `color/bg/brand/default` (9.54:1). Unchecked Default border (`447:274`) moved from `color/border/default`
+`#d3d8e0` (1.43:1) to `gray/55` (4.67:1). Disabled variants unchanged (exempt from contrast). The two
+`Checkbox/…/Focus` components on the Tabbing Focus State Guidelines page (`1100:2`, `1100:6`, no instances)
+were updated to match. Doc text on the page updated. Pending Liz Cole's review.
+
 ### Dialog component (page `934:6` "Dialog", Component ID `934:423` — was ComponentSet
 `934:427` before the 2026-09-08 rebuild below)
 No full write-up existed elsewhere in this brief before this audit (see the page-list entry above
@@ -1311,6 +1318,31 @@ already out of scope here). No instances referenced the removed variants.
 On-state track is actually bound to `orange/50` — confirmed via `boundVariables` inspection.
 **Resolved 2026-10-07: orange/50 is the intended On color** (user ruling; see Open Questions). The
 track now binds `color/bg/control/checked`, which aliases `orange/50`.
+
+**Updated 2026-11-23 (Steve): brand blue, matching Radio.** Supersedes the orange ruling. On: track fill
+`color/bg/brand/default`, track stroke and thumb ring `color/border/brand` (and the hidden Focus Ring). Off: track
+stroke and thumb `gray/55` (4.67:1), replacing `#dfe0e3` (~1.3:1, failed 1.4.11). Doc text on the page updated.
+Pending Liz Cole's review.
+
+**Orange audit, 2026-11-23** (live read of fills/strokes on all 61 non-divider pages incl. archive, main nodes only, not instance
+sublayers; plus a variable scan). Orange variables: primitives `orange/30/40/50/70`; `color/bg/warning/default`
+and `/hover`, `color/text/warning`, `color/border/warning`, `color/icon/warning`; `color/bg/control/checked` and
+`color/border/control/checked`. No orange paint styles. Where orange is still used:
+- **Checkbox (`447:306`) checked and indeterminate fill = `color/bg/warning/default`** (not even the control
+  token), with a white check (2.32:1); unchecked border `#d3d8e0` (1.43:1). Fails 1.4.11 the same way Radio did.
+  Same on `Checkbox/Checked/Focus` (`1100:6`, Tabbing Focus State Guidelines page). **Fixed same day** (see the Checkbox section).
+- **Badge (`1528:4591`) Warning Accent:** white text on `#fa9016`, 2.32:1, fails 1.4.3. Warning Filled-Outlined
+  (`text/warning` `#a85800` on `#fff2df`, 4.7:1) passes.
+- Warning icons / borders at `#fa9016` on white (2.32:1, under 3:1): Callout (`1621:156`), Toast Item (`4384:162`,
+  icon, accent bar, progress ring), Field Message (`5326:21185`, icon; its text uses `text/warning` and passes).
+  The text carries the meaning in each, so the icon is supplementary, but a stronger `icon/warning` would remove doubt.
+- Expected / no action: Foundations and Colour Roles swatches, Icons colour-roles frame, Tabs "Reference only"
+  frame (raw `#fa9016`), the review-note border on `5689:2`, deprecated Radio Button (`4754:176`, unused),
+  archived Alert (`925:16`).
+- `color/bg/control/checked` and `color/border/control/checked` are now used only by the deprecated Radio Button
+  and the Colour Roles swatches.
+- The "Current vs proposed" panel on `5689:2` was built from library instances, so it turned blue when Radio
+  changed; its Current side (`5690:100`) was detached and rebound to the orange tokens to keep the comparison.
 
 **Re-audited 2026-09-08 against the real WA Switch, per the new variant-fidelity rule — found fully
 compliant, no changes needed.** `Value` × `SwitchState` (Off/On × Default/Disabled) matches WA's
