@@ -19,7 +19,7 @@ Both files live in the Claude work folder / project knowledge:
 
 - `restaurantui-token-system-for-ux 1 (1).md` — source of truth for all tokens (color, typography, spacing, component APIs). Critical sections: §0 WA gotchas, §2 color, §3 typography, §4 spacing/radius, §5 form-control sizing, §7 button variants, §9 component catalog.
 - `BOSS_PD.md` — UX/UI craft standards, design heuristics, anti-patterns, Figma file organization, component governance, token values.
-- `tokens.json` — **machine-readable token export synced from real code** (`orderlyapp/orderly`, package `RestaurantUI`; `meta.ref` and `meta.synced` record the branch/commit and date — first sync 2026-10-05 from `thorn/sidebar-wa-refresh@a689fc70d03`). Generated from `_roles.scss`, `_colors.scss`, `_sizing.scss`, `_text.scss`. Contents: `color` (76 `--boss-color-*` roles from code, resolved to hex, each with a `usage` note; light theme only, as the product has no dark mode; plus 2 **Figma-only** entries added by hand 2026-10-06, `boss-color-bg-control-checked` and `boss-color-border-control-checked`, whose `usage` starts with "FIGMA-ONLY" because code has no matching role yet; plus 3 overlay entries added by hand 2026-10-28, `boss-color-bg-overlay-default` / `-loading` (already in `_roles.scss` on master; they were missing from the 2026-10-05 sync file) and `boss-color-bg-overlay-subtle` (black 20%, on Mason Voorhees's branch, Figma `color/bg/overlay/subtle`), 81 colour tokens in all; drop the hand-added overlay entries once a fresh export includes them), `type` (Roboto, `heading-1`…`subtitle-2` etc. with size/line-height/weight/tracking), `spacing` (11-step Sass ladder; no `--boss-*` spacing roles exist yet), `radius` (5), `control` (heights + inline padding for the five control sizes). **Use this as the first check for a token value** before the markdown token doc, which is hand-written and can lag code. Values only, no Figma variable IDs: still read Figma variables live when checking for drift.
+- `tokens.json` — **machine-readable token export synced from real code** (`orderlyapp/orderly`, package `RestaurantUI`; `meta.ref` and `meta.synced` record the branch/commit and date — first sync 2026-10-05 from `thorn/sidebar-wa-refresh@a689fc70d03`). Generated from `_roles.scss`, `_colors.scss`, `_sizing.scss`, `_text.scss`. Contents: `color` (76 `--boss-color-*` roles from code, resolved to hex, each with a `usage` note; light theme only, as the product has no dark mode; plus 2 **Figma-only** entries added by hand 2026-10-06, `boss-color-bg-control-checked` and `boss-color-border-control-checked`, whose `usage` starts with "DEPRECATED" since 2026-11-23 (the orange checked colour is gone, Radio, Switch and Checkbox are brand blue); plus 1 **Figma-only** entry added 2026-11-23, `boss-color-border-control` (`#737380`, unchecked border; `usage` starts with "FIGMA-ONLY" because code has no matching role yet, BOPD-3156); plus 3 overlay entries added by hand 2026-10-28, `boss-color-bg-overlay-default` / `-loading` (already in `_roles.scss` on master; they were missing from the 2026-10-05 sync file) and `boss-color-bg-overlay-subtle` (black 20%, on Mason Voorhees's branch, Figma `color/bg/overlay/subtle`), 82 colour tokens in all; drop the hand-added overlay entries once a fresh export includes them), `type` (Roboto, `heading-1`…`subtitle-2` etc. with size/line-height/weight/tracking), `spacing` (11-step Sass ladder; no `--boss-*` spacing roles exist yet), `radius` (5), `control` (heights + inline padding for the five control sizes). **Use this as the first check for a token value** before the markdown token doc, which is hand-written and can lag code. Values only, no Figma variable IDs: still read Figma variables live when checking for drift.
 - `manifest.json` — index of the "Back Office Design System" package (namespace `BackOffice`): the 14 documented components with group + one-line summary and the real tag each wraps (e.g. Button → `orderly-button`, Callout → `boss-callout`, Combobox → `boss-combobox`/`boss-multi-combobox`), plus the Logos asset group (`back-office-wordmark.png`, `back-office-mark.png`). Use it to confirm a component's real tag name and grouping before building or documenting it.
 - Both JSON files are the canonical copies. The `.rtf` files next to them are the original TextEdit saves; don't read or edit those. When a newer export arrives, replace the `.json` contents (saved as **plain text**, not RTF) and update the counts above. **Re-add any "FIGMA-ONLY" entries the new export doesn't include**, or drop them once code ships the matching role.
 
@@ -175,7 +175,7 @@ Codebase has no dark theme — dark values were designed net-new:
 
 ## What's already built in the Figma file
 
-### Variables (Primitives 61, Color 92 as of 2026-10-28; table counts below are from 07-30)
+### Variables (Primitives 61, Color 93 as of 2026-11-23; table counts below are from 07-30)
 
 **Primitives collection** (`VariableCollectionId:1:2`, mode `1:0`)
 - 42 COLOR variables, all `scopes=[]` (hidden from pickers), WA CSS var code syntax
@@ -249,7 +249,7 @@ look up the primitive in the Primitives list below if you need the actual value.
 | `color/bg/neutral/default` | gray/10 | gray/40 |
 | `color/bg/neutral/hover` | gray/30 | gray/50 |
 | `color/bg/neutral/subtle` | gray/95 | gray/10 |
-| `color/bg/control/checked` | orange/50 | orange/50 |
+| `color/bg/control/checked` (DEPRECATED 2026-11-23) | orange/50 | orange/50 |
 | `color/bg/neutral/subtle-hover` | gray/90 | gray/30 |
 | `color/bg/disabled` | gray/80 | gray/40 |
 | `color/bg/option-hover` | gray/option-hover | gray/30 |
@@ -306,7 +306,8 @@ for contrast. `color/icon/danger` Light is still red/50, and the Dark red/90 que
 | `color/border/focus` | blue/70 | blue/70 |
 | `color/border/select` | gray/select-border | gray/40 |
 | `color/border/select-disabled` | gray/select-disabled | gray/40 |
-| `color/border/control/checked` | orange/50 | orange/50 |
+| `color/border/control` | gray/55 | gray/60 |
+| `color/border/control/checked` (DEPRECATED 2026-11-23) | orange/50 | orange/50 |
 | `color/border/strong` | gray/10 | gray/70 |
 | `color/border/secondary` | gray/70 | gray/50 |
 | `color/border/inverse` | white | gray/10 |
@@ -480,8 +481,9 @@ build log and does not reflect current section order.
   `color/text/button/on-fill` label; unchecked borders → `gray/55` primitive (4.67:1, bound directly so the Color
   collection is untouched). Reverses the 2026-10-07 "orange/50 wins" ruling (Steve's decision, 2026-11-19).
   The page holds a review note for Liz Cole and a current-vs-proposed comparison. The originals
-  (`771:432`, `4754:176`, `4754:381`) were unchanged at the time; on 2026-11-23 Steve applied brand blue to the library Radio and Radio Group (see the Radio component section). **Pending Liz's review:** adopt, then add
-  `color/border/control` (Light gray/55, Dark gray/60), rebind, decide Switch (still orange), update code (BOPD-1041).
+  (`771:432`, `4754:176`, `4754:381`) were unchanged at the time; on 2026-11-23 Steve applied brand blue to the library Radio and Radio Group (see the Radio component section). **Pending Liz's review.** Done 2026-11-23 (BOPD-3156): `color/border/control` added
+  (Light gray/55, Dark gray/60) and the library controls rebound, Switch is brand blue too. Still open: Liz's
+  approval, and the code side (BOPD-1041, BOPD-3156).
   **Same day, second pass (Steve):** Radio Group copy takes 2–8 items. Option 1 and `Last Option` always show (so
   the Button appearance keeps its rounded ends, which are set per instance); `With Option 2`–`With Option 7`
   booleans toggle the middle options, default 3 items. All three copies got a `Color` variant axis (Brand Blue
@@ -1343,6 +1345,29 @@ and `/hover`, `color/text/warning`, `color/border/warning`, `color/icon/warning`
   and the Colour Roles swatches.
 - The "Current vs proposed" panel on `5689:2` was built from library instances, so it turned blue when Radio
   changed; its Current side (`5690:100`) was detached and rebound to the orange tokens to keep the comparison.
+
+**Control colour tokens, 2026-11-23 (Steve, [BOPD-3156](https://diningalliance.atlassian.net/browse/BOPD-3156)).**
+Live read of Radio (`771:432`), Checkbox (`447:306`), Switch (`775:666`) and the Radio Group (`4754:162`) and
+Radio Group Brand Blue (`5689:2`) pages, then token changes in Figma and `tokens.json`:
+- Checked/selected is brand blue everywhere on the library components (`color/bg/brand/default`,
+  `color/border/brand`), so no new checked token. Radio Group instances inherit it from Radio.
+- **New `color/border/control`** (`VariableID:5711:553`, Color collection, stroke scope): Light `gray/55`
+  `#737380` (4.67:1 on white), Dark `gray/60` `#8d8d90` (5.84:1 on the dark surface `#060d21`). WEB syntax
+  `var(--boss-color-border-control)`. This is the token the Liz review note suggested.
+- **Rebound from the `gray/55` primitive to `color/border/control`** (main components only, live read-back
+  confirmed): Radio Control strokes on the 4 unselected variants (`771:39`, `771:62`, `5703:34`, `5703:37`),
+  Checkbox Unchecked/Default box (`447:274`), Switch Off Track stroke (`775:499`, `775:543`).
+- **Deprecated, not deleted:** `color/bg/control/checked` and `color/border/control/checked` (variable
+  descriptions say DEPRECATED; they were not renamed or repointed, so the orange "Current" comparison on `5689:2`
+  and the deprecated Radio Button keep working). Deleting them needs confirmation.
+- `tokens.json`: added `boss-color-border-control` (FIGMA-ONLY); the two control-checked entries marked
+  DEPRECATED. 82 colour tokens now.
+- **Not changed:** the Switch Off Thumb is a fill still bound to the `gray/55` primitive (`775:500`, `775:544`);
+  the Radio Group Brand Blue proposal page copies (`5689:3`, `5689:22`, `5689:35`) and the two Checkbox Focus
+  components on the Tabbing Focus State Guidelines page (`1100:2`, `1100:6`) were not rebound (not read this
+  session); the old Radio Button (`4754:176`, deprecated) keeps `color/border/default`. Focus ring stays below 3:1.
+- Dev ask in BOPD-3156 (Tom Horn): add `--boss-color-border-control` to `_roles.scss`, and confirm the checked colour
+  boss-switch and boss-checkbox render in code.
 
 **Re-audited 2026-09-08 against the real WA Switch, per the new variant-fidelity rule — found fully
 compliant, no changes needed.** `Value` × `SwitchState` (Off/On × Default/Disabled) matches WA's
