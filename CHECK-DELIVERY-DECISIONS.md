@@ -5,6 +5,19 @@ comments and review, newest first.
 
 ## 2026-11-23
 
+**Callouts use Appearance=Outlined everywhere (Steve).** All 32 Callout instances in the file were Filled; all
+are now Outlined, with Intent, message and other properties unchanged (read back after the switch):
+- Page 1: 4 (Warning 3, Danger 1).
+- Page 2: 4 (Neutral 2, Brand 2).
+- Page 3: 3 (Brand 2, Warning 1).
+- Page 5: 3 (Brand 2, Neutral 1).
+- Page 6: 1 (Warning).
+- Page 7: 4 (Success).
+- Page 10: 13 (Warning 5, Brand 5, Neutral 2, Danger 1).
+
+Pages 4 and 8 have none. Boxes that look like callouts but are hand-built frames (for example "What you'll need" in
+the Self-Print settings) were not touched.
+
 **We Print & Deliver is always the first delivery card (comment 2016488600).** Every delivery choice already had
 it first except the two re-print dialogs, 4:1754 (page 1) and its prototype copy 234:3767 (page 10). Their cards
 are now reordered. Each card keeps its own selection state, and the cards have no prototype links.
