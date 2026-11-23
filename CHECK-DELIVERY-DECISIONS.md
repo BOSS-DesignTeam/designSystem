@@ -25,7 +25,12 @@ are now reordered. Each card keeps its own selection state, and the cards have n
 - Radio Group has a fixed 3 options. For the 2-option carrier group, Option 3 is hidden and Option 2's right
   corners are bound to the same radius variable as Option 1's left corners. A DS gap: the library group should
   support 2 options (the brand blue proposal copy had a 2–8 item count).
-- Still not radios: the FedEx speed dropdown ("FedEx 2Day – $18.00") in the confirm dialogs and re-print dialogs.
+- **The FedEx speed dropdown stays in the confirm and re-print dialogs** (Steve, 2026-11-23). There the speed is
+  pre-filled and rarely changed, side by side doesn't fit (~650px of labels in ~600px), and stacked buttons
+  would add ~64px to dialogs that are already too tall. The settings drawer, where the default is chosen,
+  uses radios.
+- Open: the confirm dialog with FedEx selected (234:8760) runs past its 1084px frame. It needs splitting or a
+  collapsed address summary before anything else is added.
 
 ## 2026-11-19
 
