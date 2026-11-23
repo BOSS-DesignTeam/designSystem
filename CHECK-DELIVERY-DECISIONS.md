@@ -3,6 +3,29 @@
 Figma file `2wehH21hyWfRqvMM1E3HvY` "Check Delivery (Self-Print)", Back Office folder. Decisions from Figma
 comments and review, newest first.
 
+## 2026-11-23
+
+**We Print & Deliver is always the first delivery card (comment 2016488600).** Every delivery choice already had
+it first except the two re-print dialogs, 4:1754 (page 1) and its prototype copy 234:3767 (page 10). Their cards
+are now reordered. Each card keeps its own selection state, and the cards have no prototype links.
+
+**Radios: Radio Group, side by side (comments 2016489470 and 2019340964): blocked on a library publish.**
+- Steve's call: side-by-side radio buttons everywhere for consistency.
+- To change:
+  - The hand-built "Carrier/USPS standard mail" and "Carrier/FedEx" picker, in 9 frames: page 2 (2:216,
+    223:240), page 3 (8:293), page 5 (8:645) and page 10 (234:7736, 234:7767, 234:8690, 234:8760).
+  - The stacked FedEx shipping speed (3 basic Radio instances, orange), in 4 frames: page 2 (2:126, 223:240)
+    and page 10 (234:7657, 234:7767).
+- Blocker (checked by importing both keys in this file):
+  - The published library still has the old Radio: 4 variants, orange, no Appearance axis.
+  - Radio Group's button items in the published version are still the deprecated Radio Button.
+  - The 2026-11-23 brand blue changes in the design system file are not published. If we swap now, the radios
+    render orange, and the update that follows replaces Radio Button with Radio, whose label property has a
+    different name. That would drop every label override.
+- Next: Steve publishes Radio and Radio Group from Back Office Design System 0.1 and accepts the update in this
+  file, then the 13 frames are swapped.
+- Also noted: the re-print dialogs pick FedEx speed from a dropdown ("FedEx 2Day – $18.00"), not radios.
+
 ## 2026-11-19
 
 **Print dialog shows a summary, not a preview (option 5A, comment 2016251618).** The modal couldn't show every
