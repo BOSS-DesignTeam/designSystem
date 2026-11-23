@@ -9,22 +9,23 @@ comments and review, newest first.
 it first except the two re-print dialogs, 4:1754 (page 1) and its prototype copy 234:3767 (page 10). Their cards
 are now reordered. Each card keeps its own selection state, and the cards have no prototype links.
 
-**Radios: Radio Group, side by side (comments 2016489470 and 2019340964): blocked on a library publish.**
-- Steve's call: side-by-side radio buttons everywhere for consistency.
-- To change:
-  - The hand-built "Carrier/USPS standard mail" and "Carrier/FedEx" picker, in 9 frames: page 2 (2:216,
-    223:240), page 3 (8:293), page 5 (8:645) and page 10 (234:7736, 234:7767, 234:8690, 234:8760).
-  - The stacked FedEx shipping speed (3 basic Radio instances, orange), in 4 frames: page 2 (2:126, 223:240)
-    and page 10 (234:7657, 234:7767).
-- Blocker (checked by importing both keys in this file):
-  - The published library still has the old Radio: 4 variants, orange, no Appearance axis.
-  - Radio Group's button items in the published version are still the deprecated Radio Button.
-  - The 2026-11-23 brand blue changes in the design system file are not published. If we swap now, the radios
-    render orange, and the update that follows replaces Radio Button with Radio, whose label property has a
-    different name. That would drop every label override.
-- Next: Steve publishes Radio and Radio Group from Back Office Design System 0.1 and accepts the update in this
-  file, then the 13 frames are swapped.
-- Also noted: the re-print dialogs pick FedEx speed from a dropdown ("FedEx 2Day – $18.00"), not radios.
+**Radios now use the DS Radio Group, Appearance=Button (comments 2016489470 and 2019340964).**
+- Steve's call: side-by-side radio buttons for consistency. First Steve published the brand blue Radio and Radio
+  Group (2026-11-23); I confirmed this file gets the new versions by importing both keys.
+- Carrier picker ("USPS standard mail" / "FedEx"): the hand-built "Carrier/…" frames are replaced by a Radio Group,
+  Horizontal, Button, full width, in 9 frames: page 2 (2:216, 223:240), page 3 (8:293), page 5 (8:645) and
+  page 10 (234:7736, 234:7767, 234:8690, 234:8760). The settings drawers used to stack the two options; they are
+  now side by side like the dialogs.
+- FedEx shipping speed in the settings drawers: the 3 basic orange Radio rows are replaced by a Radio Group,
+  **Vertical**, Button, in 4 frames: page 2 (2:126, 223:240) and page 10 (234:7657, 234:7767). Labels read
+  "FedEx 2Day · $18.00". Not side by side: at the drawer's 472px each button gets 158px, and "FedEx Standard
+  Overnight · $30.00" needs 248px.
+- Each choice keeps the selection it had, and the prototype links were copied to the new options (page 10 swap
+  links, page 2 navigate links). The old hand-built rows are hidden, not deleted.
+- Radio Group has a fixed 3 options. For the 2-option carrier group, Option 3 is hidden and Option 2's right
+  corners are bound to the same radius variable as Option 1's left corners. A DS gap: the library group should
+  support 2 options (the brand blue proposal copy had a 2–8 item count).
+- Still not radios: the FedEx speed dropdown ("FedEx 2Day – $18.00") in the confirm dialogs and re-print dialogs.
 
 ## 2026-11-19
 
