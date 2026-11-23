@@ -480,7 +480,7 @@ build log and does not reflect current section order.
   `color/text/button/on-fill` label; unchecked borders → `gray/55` primitive (4.67:1, bound directly so the Color
   collection is untouched). Reverses the 2026-10-07 "orange/50 wins" ruling (Steve's decision, 2026-11-19).
   The page holds a review note for Liz Cole and a current-vs-proposed comparison. The originals
-  (`771:432`, `4754:176`, `4754:381`) are unchanged. **Pending Liz's review:** adopt, then add
+  (`771:432`, `4754:176`, `4754:381`) were unchanged at the time; on 2026-11-23 Steve applied brand blue to the library Radio and Radio Group (see the Radio component section). **Pending Liz's review:** adopt, then add
   `color/border/control` (Light gray/55, Dark gray/60), rebind, decide Switch (still orange), update code (BOPD-1041).
   **Same day, second pass (Steve):** Radio Group copy takes 2–8 items. Option 1 and `Last Option` always show (so
   the Button appearance keeps its rounded ends, which are set per instance); `With Option 2`–`With Option 7`
@@ -1205,6 +1205,23 @@ not drift. Radio now binds `color/bg/control/checked` + `color/border/control/ch
 `orange/50`, added in the 2026-10-06 token audit) instead of the primitive. Documentation that says
 `blue/50` for Radio's selected state is wrong.
 
+**Updated 2026-11-23 (Steve): brand blue + Button appearance, in the library.** Supersedes the orange ruling
+above (orange 2.32:1 and the `#d3d8e0` ring 1.43:1 fail WCAG 2.1 AA 1.4.11). Steve chose to apply it to the
+library now rather than wait; Liz Cole's review is still pending (see page `5689:2`). Changes to `771:432`:
+- Default variants rebound: checked ring `color/border/brand`, dot `color/bg/brand/default`, unchecked ring
+  `gray/55` primitive (4.67:1; a semantic `color/border/control` token is still to be added).
+- New `Appearance` axis (Default/Button), now 8 variants. The 4 Button variants were cloned from the approved
+  brand blue Radio Button copy (`5703:34`, `5703:37`, `5703:40`, `5703:43`): selected = `color/bg/brand/default`
+  fill, `color/text/button/on-fill` label (9.54:1), unselected border `gray/55`.
+- New properties `Button Label` (TEXT, `Button Label#5703:0`) and `Focused` (BOOLEAN, `Focused#5703:5`), bound
+  on the Button variants only. Default labels are still edited through the exposed nested Control Label, and
+  the Default Focus Ring stays hidden and unbound as before.
+- Radio Group (`4754:381`): its 12 button items, plus 1 instance-swap override in its Examples section, were
+  swapped from Radio Button to Radio Appearance=Button. Labels, corner radii and visibility bindings were
+  checked unchanged after the swap. Radio Button (`4754:176`) is no longer used anywhere in the file; it is
+  marked deprecated (description and canvas heading) but **not deleted** until Steve confirms.
+- Radio page doc text and section sizes updated. Switch is still orange.
+
 ### Checkbox component (page `441:270` "Checkbox (Story Written)", ComponentSet ID `447:306`)
 Predates the "Steve" atomic-design pass (a "Story Written" page, not sourced via the WA-first
 workflow) — no full write-up exists elsewhere in this brief, so only the 2026-09-08 update is
@@ -1890,7 +1907,8 @@ rule because a dialog shouldn't scroll.
   nested instance, so the selected option and per-option Disabled are set from the properties panel.
 - **Radio Button** — new local building block for `wa-radio appearance="button"`: `Selected` × `Disabled`,
   plus `Label` (TEXT) and `Focused` (BOOLEAN, Focus/Ring effect style). The existing Radio (`771:432`)
-  was deliberately **not** modified (user direction: new component, don't touch Radio).
+  was deliberately **not** modified (user direction: new component, don't touch Radio). **Deprecated 2026-11-23:**
+  Radio now has `Appearance=Button` and Radio Group uses it; Radio Button is unused and awaits a delete confirmation.
 - **Default appearance instances the existing Radio**, so it inherits Radio's `orange/50` checked
   color (intended, see the Radio section). **Button appearance moved to the checked tokens
   2026-10-07** (user decision): Radio Button's two Selected variants (`4754:170`, `4754:173`, plus
