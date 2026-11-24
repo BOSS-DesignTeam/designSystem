@@ -19,7 +19,7 @@ Both files live in the Claude work folder / project knowledge:
 
 - `restaurantui-token-system-for-ux 1 (1).md` — source of truth for all tokens (color, typography, spacing, component APIs). Critical sections: §0 WA gotchas, §2 color, §3 typography, §4 spacing/radius, §5 form-control sizing, §7 button variants, §9 component catalog.
 - `BOSS_PD.md` — UX/UI craft standards, design heuristics, anti-patterns, Figma file organization, component governance, token values.
-- `tokens.json` — **machine-readable token export synced from real code** (`orderlyapp/orderly`, package `RestaurantUI`; `meta.ref` and `meta.synced` record the branch/commit and date — first sync 2026-10-05 from `thorn/sidebar-wa-refresh@a689fc70d03`). Generated from `_roles.scss`, `_colors.scss`, `_sizing.scss`, `_text.scss`. Contents: `color` (76 `--boss-color-*` roles from code, resolved to hex, each with a `usage` note; light theme only, as the product has no dark mode; plus 2 **Figma-only** entries added by hand 2026-10-06, `boss-color-bg-control-checked` and `boss-color-border-control-checked`, whose `usage` starts with "DEPRECATED" since 2026-11-23 (the orange checked colour is gone, Radio, Switch and Checkbox are brand blue); plus 1 **Figma-only** entry added 2026-11-23, `boss-color-border-control` (`#737380`, unchecked border; `usage` starts with "FIGMA-ONLY" because code has no matching role yet, BOPD-3156); plus 3 overlay entries added by hand 2026-10-28, `boss-color-bg-overlay-default` / `-loading` (already in `_roles.scss` on master; they were missing from the 2026-10-05 sync file) and `boss-color-bg-overlay-subtle` (black 20%, on Mason Voorhees's branch, Figma `color/bg/overlay/subtle`), 82 colour tokens in all; drop the hand-added overlay entries once a fresh export includes them), `type` (Roboto, `heading-1`…`subtitle-2` etc. with size/line-height/weight/tracking), `spacing` (11-step Sass ladder; no `--boss-*` spacing roles exist yet), `radius` (5), `control` (heights + inline padding for the five control sizes). **Use this as the first check for a token value** before the markdown token doc, which is hand-written and can lag code. Values only, no Figma variable IDs: still read Figma variables live when checking for drift.
+- `tokens.json` — **machine-readable token export synced from real code** (`orderlyapp/orderly`, package `RestaurantUI`; `meta.ref` and `meta.synced` record the branch/commit and date — first sync 2026-10-05 from `thorn/sidebar-wa-refresh@a689fc70d03`). Generated from `_roles.scss`, `_colors.scss`, `_sizing.scss`, `_text.scss`. Contents: `color` (76 `--boss-color-*` roles from code, resolved to hex, each with a `usage` note; light theme only, as the product has no dark mode; plus 2 **Figma-only** entries added by hand 2026-10-06, `boss-color-bg-control-checked` and `boss-color-border-control-checked`, whose `usage` starts with "DEPRECATED" since 2026-11-23 (the orange checked colour is gone, Radio, Switch and Checkbox are brand blue); plus 1 **Figma-only** entry added 2026-11-23, `boss-color-border-control` (`#737380`, unchecked border; `usage` starts with "FIGMA-ONLY" because code has no matching role yet, BOPD-3156); plus 2 **Figma-only** entries added 2026-11-24, `boss-color-border-control-hover` (`#5f6272`) and `boss-color-bg-control-thumb` (`#737380`), for the two roles in code PR #10587 (BOPD-3156; not verified on master); plus 3 overlay entries added by hand 2026-10-28, `boss-color-bg-overlay-default` / `-loading` (already in `_roles.scss` on master; they were missing from the 2026-10-05 sync file) and `boss-color-bg-overlay-subtle` (black 20%, on Mason Voorhees's branch, Figma `color/bg/overlay/subtle`), 84 colour tokens in all; drop the hand-added overlay entries once a fresh export includes them), `type` (Roboto, `heading-1`…`subtitle-2` etc. with size/line-height/weight/tracking), `spacing` (11-step Sass ladder; no `--boss-*` spacing roles exist yet), `radius` (5), `control` (heights + inline padding for the five control sizes). **Use this as the first check for a token value** before the markdown token doc, which is hand-written and can lag code. Values only, no Figma variable IDs: still read Figma variables live when checking for drift.
 - `manifest.json` — index of the "Back Office Design System" package (namespace `BackOffice`): the 14 documented components with group + one-line summary and the real tag each wraps (e.g. Button → `orderly-button`, Callout → `boss-callout`, Combobox → `boss-combobox`/`boss-multi-combobox`), plus the Logos asset group (`back-office-wordmark.png`, `back-office-mark.png`). Use it to confirm a component's real tag name and grouping before building or documenting it.
 - Both JSON files are the canonical copies. The `.rtf` files next to them are the original TextEdit saves; don't read or edit those. When a newer export arrives, replace the `.json` contents (saved as **plain text**, not RTF) and update the counts above. **Re-add any "FIGMA-ONLY" entries the new export doesn't include**, or drop them once code ships the matching role.
 
@@ -175,7 +175,7 @@ Codebase has no dark theme — dark values were designed net-new:
 
 ## What's already built in the Figma file
 
-### Variables (Primitives 61, Color 93 as of 2026-11-23; table counts below are from 07-30)
+### Variables (Primitives 61, Color 95 as of 2026-11-24; table counts below are from 07-30)
 
 **Primitives collection** (`VariableCollectionId:1:2`, mode `1:0`)
 - 42 COLOR variables, all `scopes=[]` (hidden from pickers), WA CSS var code syntax
@@ -307,6 +307,8 @@ for contrast. `color/icon/danger` Light is still red/50, and the Dark red/90 que
 | `color/border/select` | gray/select-border | gray/40 |
 | `color/border/select-disabled` | gray/select-disabled | gray/40 |
 | `color/border/control` | gray/55 | gray/60 |
+| `color/border/control-hover` | gray/50 | gray/70 |
+| `color/bg/control/thumb` | gray/55 | gray/60 |
 | `color/border/control/checked` (DEPRECATED 2026-11-23) | orange/50 | orange/50 |
 | `color/border/strong` | gray/10 | gray/70 |
 | `color/border/secondary` | gray/70 | gray/50 |
@@ -1368,6 +1370,19 @@ Radio Group Brand Blue (`5689:2`) pages, then token changes in Figma and `tokens
   session); the old Radio Button (`4754:176`, deprecated) keeps `color/border/default`. Focus ring stays below 3:1.
 - Dev ask in BOPD-3156 (Tom Horn): add `--boss-color-border-control` to `_roles.scss`, and confirm the checked colour
   boss-switch and boss-checkbox render in code.
+
+**Two more control variables, 2026-11-24 (code PR #10587, BOPD-3156).** Created only, nothing rebound (live read):
+- `color/border/control-hover` (`VariableID:5725:2`, stroke scope): Light `gray/50` `#5f6272` (same as
+  `color/text/secondary`), Dark `gray/70` `#9a9aa3`. WEB `var(--boss-color-border-control-hover)`. **No layer to
+  rebind yet:** the Checkbox Hover variant was removed 2026-09-08, so design must add one first.
+- `color/bg/control/thumb` (`VariableID:5725:3`, fill scope): Light `gray/55` `#737380`, Dark `gray/60` `#8d8d90`.
+  WEB `var(--boss-color-bg-control-thumb)`. To rebind by Steve: Switch Off Thumb `775:500` (Default) and `775:544`
+  (Disabled), still on the `gray/55` primitive.
+- Dark values were chosen to match `color/border/control` and `color/text/secondary`; confirm against code.
+- `color/border/brand` is `#23408f` (`blue/50`) in Figma, not the `#1F3A5F` in the PR brief; to confirm.
+- Disabled and checked today (live read): Checkbox `447:290` grey `color/bg/input/disabled` `#dfe0e3`, label
+  `color/text/disabled`, no node opacity; Radio `771:429`, Radio Button `5703:43` and Switch `775:663` are brand blue
+  at 50% node opacity. Matches code; design to decide whether all three should match.
 
 **Re-audited 2026-09-08 against the real WA Switch, per the new variant-fidelity rule — found fully
 compliant, no changes needed.** `Value` × `SwitchState` (Off/On × Default/Disabled) matches WA's
