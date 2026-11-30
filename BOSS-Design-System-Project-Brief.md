@@ -1383,6 +1383,12 @@ Radio Group Brand Blue (`5689:2`) pages, then token changes in Figma and `tokens
 - Disabled and checked today (live read): Checkbox `447:290` grey `color/bg/input/disabled` `#dfe0e3`, label
   `color/text/disabled`, no node opacity; Radio `771:429`, Radio Button `5703:43` and Switch `775:663` are brand blue
   at 50% node opacity. Matches code; design to decide whether all three should match.
+- **Decision 2026-11-30 (Steve): all three match Web Awesome's default.** Checkbox Unchecked/Disabled (`447:279`) and
+  Checked/Disabled (`447:290`) now keep their normal colours (box `447:280` stroke `color/border/control`, box
+  `447:291` fill `color/bg/brand/default`, labels `447:281`, `447:293` `color/text/primary`) and fade the whole variant to
+  50% node opacity, like Radio and Switch. Checkbox set description updated. Read back live and screenshot checked.
+  Code (local, uncommitted on the orderly PR branch `steve/BOPD-3156-control-colours-brand-blue`): removed the two
+  disabled overrides in `checkbox.scss` and updated `components.md`.
 
 **Re-audited 2026-09-08 against the real WA Switch, per the new variant-fidelity rule — found fully
 compliant, no changes needed.** `Value` × `SwitchState` (Off/On × Default/Disabled) matches WA's
