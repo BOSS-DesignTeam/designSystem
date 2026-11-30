@@ -66,6 +66,77 @@ State pattern, Group, JE, AP bulk and Shell weren't searched.
   calendar triggers post into closed periods? The engineering follow-up on Sales daily/weekly posting and $0 days
   (BOPD-307) is gone.
 
+### Spec changes from James's questions (Tim's BOPD-2603 comment, 11-23)
+
+Tim's comment on BOPD-2603 (11-23 17:25 ET) lists four new UI pieces. I read BOPD-1101, 310, 303, 308 and 1100 as
+updated 11-23 (17:19 to 17:22). Drawn 11-24 as round 8, each in a new section right of round 6 on its page:
+
+- **Inventory chain-reversal warning** (Sales, Bank Rec, Inventory page). Approving, unapproving or editing a count
+  whose chain posting lands in a later closed period, same fiscal year: a confirm dialog names the closed period, e.g.
+  "This changes COGS and opening inventory in closed P4". Any user who can post the count may confirm. (BOPD-1101,
+  rule in BOPD-310)
+- **Closer-only confirmation with reason** (same section). Across a fiscal year-end, or when a year-end re-run would
+  post into a closed period: the closer sees the warning plus a required Reason field. A user who isn't a closer keeps
+  an enabled Approve button and, on click, gets a dialog saying a closer must make the change or reopen the later
+  period. (BOPD-1101, BOPD-310)
+- **"Bank Rec affected after close" alert** (Location page, P2 closed view). A second alert under the payroll one,
+  with "Open reconciliation". It can't be dismissed and clears when the report is approved again. (BOPD-303, rule in
+  BOPD-308)
+- **Post-close changes report: "Dated in" column** (Reports page). Shows the period a change is dated in, with
+  "Changes P2's activity" or "Changes P2's opening balances" underneath. Date is renamed Posted, the Period filter is
+  "Flagged period", and a third row shows a P1-dated change that changed P2's opening balances. (BOPD-1100; flag link
+  filtering in BOPD-303)
+- Prototype page (11-24): 1.3 now shows the Bank Rec alert (edited in place; its "Open reconciliation" link goes
+  nowhere, as the prototype has no reconciliation screen). 8.2 is the round 8 report, and every link to the old one
+  now points to it. The three inventory dialogs are 7.7 to 7.9, opened from Start here and the new
+  "7B Inventory count before a closed period" flow. Their buttons close the dialog.
+- Not done: the mobile app's refusal messages (BOPD-310 Testing) and the period history event for the Bank Rec alert.
+
+### Prototype badges brought in line with the 11-17 rules (2026-11-30)
+
+The prototype still had Accent and Filled badges, because the Dialogs page sections it was copied from predate the
+11-17 decision.
+
+- Check results in dialogs 2.1, 2.2 and 2.3 (Met, Passing, Failing, New failure, Overridden) are now plain labels,
+  styled like the location view's.
+- These badges are now Outlined:
+  - Ready, Needs override and Blocked in 2.4 and 2.6
+  - "GL closing starts in this step" in 2.3
+  - the earlier-period badges and the AP/GL/period lock badges in 1.1 to 1.4
+  - "GL: Closing" in 6.6
+- The AP drawer's "Pending Review" status (4.2, 4.3) keeps the existing app's grey Filled-Outlined style.
+- Round 9 (11-30) applies the same changes to the source frames, in a new dated section on each page. Each copy is
+  taken from the latest version of its frame.
+  - Dialogs page, section 216:2506: dialogs 1 and 1b (from round 6), 2 and 3 (from round 5), and 8 (from 11-13).
+  - Location page, section 216:8831: the four location views (from rounds 6, 8, 6 and 5).
+  - Journal entry page, section 216:14438: the GL date picker (from round 5).
+
+### Library components brought up to date (2026-11-30)
+
+This file had fallen behind the design system library. Its checkboxes were still the orange version from before
+BOPD-3156, which made them brand blue on 11-23. Every instance on every page has been swapped to the latest published
+version of its component. Variants, labels and selected states were kept: each page's visible text was compared
+before and after, and the radio option labels and selections were checked one by one.
+
+- **Checkbox:** 342 instances, now brand blue.
+- **Radio family:**
+  - Radio Group / Radio Button / Radio (Brand Blue): these are proposal copies, not library components. They stay,
+    because the library Radio Group has a fixed 3 options and these groups need up to 8. They're updated to the latest
+    proposal version, which drops the Color property.
+  - The older Radio, Radio Group and deprecated Radio Button are updated too.
+- **Also updated:**
+  - Selectable Card
+  - Dialog
+  - BOSS Flexible Table, Row, Header Cell, Text Cell and Content Cell
+  - Table Header Cell, Table Row and Table Sort
+  - Toast Item, Breadcrumb Item, Single Select and Control Label
+- **Left as is (older revision sections only):**
+  - The deprecated Radio Button still uses the deprecated orange `control/checked` variables, in the library itself.
+    It appears only in Reopen and Closed-period dialogs from rounds before round 7. Round 7 replaced them with
+    Radio Group.
+  - 75 cells on the Location page use "Table Cell", which has been removed from the library. They're all in sections
+    from before the round 4 table conversion.
+
 ## Decided since 10-15
 
 ### Tim's answers (BOPD-42 comments, 2026-11-17)
