@@ -3,6 +3,47 @@
 Figma file `2wehH21hyWfRqvMM1E3HvY` "Check Delivery (Self-Print)", Back Office folder. Decisions from Figma
 comments and review, newest first.
 
+## 2026-12-01
+
+**Checkboxes are brand blue (library update accepted).** Steve accepted the Checkbox library update on
+2026-11-30. Live read: every Checkbox instance is the remote library set; checked boxes fill #23408f with a white
+icon. Counts: page 1 74 (22 checked), page 6 12 (2 checked), page 10 55 (11 checked); pages 2, 3 and 5 have none.
+
+**Form control borders now pass WCAG 1.4.11.** The library Input and Single Select use `color/border/default`
+(#d3d8e0, 1.43:1 on white), and the nav location Dropdown Select uses `Color/Border/primary` (#d7d8dc). Most
+instances here had been overridden to the local `color/border/input (proposed)` (#858b97, 3.4:1), but 5 on page 3
+(frames 8:47, 8:186, 8:293) and all 28 nav Dropdown Selects still failed. Every resting border of Input, Single
+Select, Dropdown Select, Date Input and Textarea is now bound to the library `color/border/control` (gray/55
+#737380, 4.67:1), the same token Checkbox and Radio use: 222 stroke layers (page 1 85, page 2 18, page 3 17,
+page 5 1, page 6 18, page 10 83; read back). No focus or error strokes were touched. The local proposed variable
+is now unused and was not deleted. Screenshot of 8:293 checked.
+- **Library follow-up (Liz):** the DS 0.1 Input, Single Select, Textarea, Date Input and Back Office Navigation's
+  Dropdown Select should bind `color/border/control` in the main components, so files don't need overrides. Code
+  has no `border-control` role yet (BOPD-3156).
+
+**Email CTA is on the right (comment 2019559284).** Steve's comment, pinned to the payroll email 8:389 on page 4
+(confirmed live), says CTAs follow the dialog rule, primary on the right. "View and print checks" in 8:389 and in
+the AP email 27:1482 now sits in a full-width "CTA row" (353:28661, 353:28662) aligned right. Screenshot checked.
+
+**"Shipped" links are colour-only: recorded exception (WCAG 1.4.1).** In the Shipping and Checks tables the
+"Shipped" status is a blue link with no underline. Steve said "Leave as is" (2026-11). Recorded here as a known
+exception; underline it or add the tracking icon if it ships.
+
+**Radio Group supports 3 options only: DS gap, logged.** The 2-option carrier group works by hiding Option 3
+(see 2026-11-23). The library group should support 2 to 8 options.
+
+**Closed without change:**
+- "10 Untitled" page: now named "10 Prototype (one flow)" (live read).
+- Page 7 mini tables (44:2601, 44:2929): every row has content (live read and screenshot).
+- Status badge overflow: table statuses became text on 2026-11-11; pages 1, 6 and 10 have no Badge in a table
+  cell (live read).
+- BOPD-3043 (dialog, drawer or page): still To Do, assigned to Liz Cole, no comments since 2026-11-19 (Jira read).
+  The Brief's rule stays a draft.
+
+**"Draft" stays a Badge in the drawer header (Steve).** The two Badges on page 5 (19:1107 Pay options menu,
+19:1113 Schedule Run dialog) sit next to the "Payment Run" drawer title, as on today's AP screen. They stay
+badges. The 2026-11-11 switch to plain text covered table cells and View Details chips, not drawer headers.
+
 ## 2026-11-23
 
 **Row Print and Re-print buttons are Plain on page 1 (Steve).** In all 16 "Runs table" instances on page 1
