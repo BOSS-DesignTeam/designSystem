@@ -34,6 +34,21 @@ Compared five sources. **How each was verified:**
 - **Old style guide v1** (`#/styleGuide`) — read from the orderly master snapshot of Oct 2 (`3657a07ecec`), not from qe2. WA registrations (`webawesome-imports.ts`) are from the same snapshot.
 - **Not re-checked:** Jira statuses of the older tickets, prod vs qe1/qe2, and any v2 change after the saved pages.
 
+### Master-source check, 2026-11-30 (exception to the qe1 rule)
+**From master source, not qe1.** The qe1 snapshot is 41 days old, so with Steve's OK the comparison was re-run against
+`origin/master` of the orderly repo (fetched 2026-11-30, commit `0435420`), reading `RestaurantUI/src/app/pages/style-guide-v2/style-guide-v2.nav.ts`,
+the `components/` folders and `RestaurantUI/src/webawesome-imports.ts` with `git show` (live read, no checkout, no build). master is
+ahead of qe1, so this shows what is merged, not what is shipped. **The qe1 re-save is still needed**; this does not replace it. Sections A to H below are
+unchanged and still reflect 2026-10-20 qe1 unless noted here.
+- **Nav on master: 31 component entries** (was 24 on qe1 + Dialog). New since the qe1 snapshot: Document Strip, Empty State, Floating Action Bar, Form, Progress Bar, Radio Group, Table. Utilities: Popup. Patterns: Loading (new). UX Standards and Tokens still have no entries.
+- **Document Viewer:** no doc folder on master (Document Strip is now in the nav). Still qe2-only.
+- **Drawer:** page folder `boss-drawer/` exists on master but **still has no entry in `style-guide-v2.nav.ts`**.
+- **Card, Toast, Popover:** still no v2 page on master. Their WA tags are registered (`card`, `toast`, `toast-item`, `popover`, plus `drawer`, `skeleton`, `icon`, `progress-bar`).
+- **Untracked WA components registered in code:** Avatar, Carousel, Scroller, Button Group, Progress Ring. Not registered: Pagination, Stepper, Slider, Rating.
+- **Accordion:** master has Details only, no `wa-accordion` registration. The Accordion / Details naming question is still open.
+- **`manifest.json`** lists 14 components; master's nav has 31, so 17 are missing from it (not "about 11" as before). Not verified whether `manifest.json` is meant to cover all nav entries.
+- Not checked: Figma (not read this run), Jira statuses, qe1/prod.
+
 ### A. Figma actions
 `[ ]` not started · `[~]` first pass built, not published or finished · `[x]` done.
 - [x] **Copy Button** — in v2 (qe1 and qe2), no Figma page. **Not needed (decided 2026-10-21); no design planned.**
@@ -142,7 +157,7 @@ Verified 2026-09-23 against both `BOSS-Design-System-Project-Brief.md`'s Figma b
 entries (see the "In Progress — Dev" section). **Re-verified 2026-10-19** against the saved qe2
 style guide v2 sidebar and the live Figma 0.1 page list (see the sync audit above).
 
-- Badge
+- Badge — 2026-12-07: Success label contrast fixed in Figma (`color/text/success` Light → new `green/30`; Filled/Filled-Outlined 4.95:1, Outlined 6.2:1). Library not yet published. Accent (white on status fill) still fails for Success, Warning and Danger; exception recorded in the brief's "Accessibility standard" known gaps, pending Liz Cole
 - Button (Orderly) — Figma Appearance renamed 2026-10-13 to match the code: accent (was Filled), outlined, plain, link (was Accent); published 2026-10-14
 - Checkbox
 - Divider

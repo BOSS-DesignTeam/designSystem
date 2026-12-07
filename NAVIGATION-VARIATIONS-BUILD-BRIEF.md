@@ -139,6 +139,19 @@ Read `CLAUDE.md` first. The points that matter here:
 - Depth never exceeds three levels.
 - The notes frame lists every gap, every invented label, and every decision awaiting the user.
 
+### Accessibility: WCAG 2.1 AA (required, `CLAUDE.md` rule effective 2026-10-29)
+
+Follow the checklist in `BOSS-Design-System-Project-Brief.md` → "Accessibility standard", plus these navigation-specific points. Note on the frames how each is met, or record the exception.
+
+- **Current page without colour alone (1.4.1).** Pair `color/surface/row-active` or the tab underline with a weight change or a marker, at every level shown.
+- **Contrast (1.4.3, 1.4.11).** Active, hover and disabled states against their ground: text 4.5:1, indicators and control edges 3:1. Check the grey selected row and the blue tab underline specifically.
+- **Focus (2.4.7).** Design a focus state for every nav item, tab, tree row, rail icon, pin button and palette result. Use `color/border/focus`, which is navy (9.5:1 on white) in light mode since BOPD-2252. Use `color/border/accent` (light blue) for decoration only, never for focus.
+- **Keyboard (2.1.1, 2.4.3).** Document per variation: tab order, arrow keys in the tree and the tab group, Escape closes the palette, no trap, focus returns to the palette trigger.
+- **Roles and state (1.3.1, 4.1.2).** Annotate `nav` landmarks with labels, `aria-current` on the current page, `aria-expanded` on tree groups and the location picker, tab roles on the tab group, dialog role on the palette.
+- **Collapsed rail (1.4.13, 4.1.2).** Tooltips must be dismissible, hoverable and persistent. Every icon button needs an accessible name.
+- **Reflow (1.4.4, 1.4.10).** State how each variation collapses at 320px width and at 200% text. The phone row in section 10 is only a sketch.
+- The prototype artifact was not audited against WCAG and uses its own colours. It is not a compliant reference.
+
 ## 10. Open questions for the user
 
 1. Which real areas and subpages should the exploration use? Is Settings part of the main navigation or a separate global menu (the old library has a Global Settings Nav)?

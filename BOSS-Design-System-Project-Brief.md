@@ -152,12 +152,13 @@ Higher number = lighter. `50` = KEY (most saturated).
 | Primitive | Hex | Meaning |
 |---|---|---|
 | `blue/50` | `#23408f` | Brand primary (KEY) |
-| `blue/70` | `#49a4da` | Focus ring / dark-mode brand (no longer the light-mode link) |
+| `blue/70` | `#49a4da` | Dark-mode focus ring and brand, decorative accent border (`color/border/accent`); no longer the light-mode focus or link |
 | `blue/link` | `#237db1` | Link text, accent button (`$brand-link-blue`, 4.5:1) |
 | `blue/30` | `#002790` | Hover / pressed |
 | `red/50` | `#fa1616` | Danger (KEY) |
 | `orange/50` | `#fa9016` | **Warning = orange, NOT yellow** |
 | `green/50` | `#00a95d` | Success (KEY) |
+| `green/30` | `#00703e` | Success text on light grounds (added 2026-12-07; 6.2:1 on white, 4.95:1 on green/90) |
 | `gray/10` | `#18191D` | Body text primary |
 | `gray/50` | `#5f6272` | Secondary text |
 | `gray/border` | `#d3d8e0` | Border (extra primitive, not in WA scale) |
@@ -271,7 +272,7 @@ look up the primitive in the Primitives list below if you need the actual value.
 | `color/text/brand` | blue/50 | blue/70 |
 | `color/text/link` | blue/link | blue/70 |
 | `color/text/danger` | red/30 (was red/50 until 2026-10-08) | red/90 ⚠️ |
-| `color/text/success` | green/50 | green/90 |
+| `color/text/success` | green/30 (was green/50 until 2026-12-07) | green/90 |
 | `color/text/warning` | orange/30 (was orange/50 until 2026-10-08) | orange/90 |
 | `color/text/table-header` | gray/50 | gray/70 |
 | `color/text/label` | gray/10 | white |
@@ -303,7 +304,8 @@ for contrast. `color/icon/danger` Light is still red/50, and the Dark red/90 que
 | `color/border/neutral` | gray/border | gray/40 |
 | `color/border/default` | gray/border | gray/30 |
 | `color/border/disabled` | gray/80 | gray/40 |
-| `color/border/focus` | blue/70 | blue/70 |
+| `color/border/focus` | blue/50 | blue/70 |
+| `color/border/accent` (Figma-only, no code role yet) | blue/70 | blue/70 |
 | `color/border/select` | gray/select-border | gray/40 |
 | `color/border/select-disabled` | gray/select-disabled | gray/40 |
 | `color/border/control` | gray/55 | gray/60 |
@@ -313,6 +315,19 @@ for contrast. `color/icon/danger` Light is still red/50, and the Dark red/90 que
 | `color/border/strong` | gray/10 | gray/70 |
 | `color/border/secondary` | gray/70 | gray/50 |
 | `color/border/inverse` | white | gray/10 |
+
+**Focus color (BOPD-2252, 2026-12-03):** `color/border/focus` Light now aliases `blue/50` (navy, 9.5:1 on white,
+WCAG 1.4.11), matching RestaurantUI `--boss-color-border-focus` (BOPD-1569, PR 10091). Dark stays `blue/70`: navy
+would fail on dark surfaces, and it mirrors `color/border/brand`. This is the deliberate exception to BOPD-929 (code
+moved first for accessibility). The `Focus/Ring` halo effect style is unchanged (`#49a4da` at 0.3) because code's
+`shadow-focus` is still `rgba(73,164,218,0.4)`; the colour audit proposes a navy alpha, which would be a code change
+first. New `color/border/accent` (`VariableID:5753:2`, both modes `blue/70`, scope `STROKE_COLOR`, WEB syntax
+`var(--boss-color-border-accent)`) holds the old light blue for decorative uses only: callout, assistant glow, row left
+border, hover outlines. Code has no such token yet, so its syntax name is proposed and engineering needs to add it.
+Nothing in Figma was bound to the focus variable for those four uses (callout uses `color/border/brand`; the others
+are not drawn), so no layers were rebound. Decided 2026-12-03: the hidden `resize-handle` bar in the table header cells (12 nodes,
+BOSS Table and BOSS Flexible) stays bound to `color/border/focus`, so it is navy. It is an operable control's
+indicator, so it keeps the 3:1 colour.
 
 *Icon*
 
@@ -341,7 +356,7 @@ by name in Figma if you need the exact hex: `blue/95`, `blue/90`, `blue/secondar
 `blue/light-bluish-grey`, `blue/70`, `blue/60`, `blue/50`, `blue/30`, `blue/link`, `blue/link-hover`,
 `blue/link-disabled`, `red/90`, `red/50`, `red/40`,
 `red/30`, `orange/95`, `orange/90`, `orange/70`, `orange/50`, `orange/40`, `green/90`, `green/50`,
-`green/40`, `gray/95`, `gray/90`, `gray/border`, `gray/80`, `gray/70`, `gray/60`, `gray/50`,
+`green/40`, `green/30`, `gray/95`, `gray/90`, `gray/border`, `gray/80`, `gray/70`, `gray/60`, `gray/50`,
 `gray/40`, `gray/30`, `gray/10`, `white`, `black`, `black/spec-dark`, `surface/drawer`,
 `surface/table`, `surface/table-header`, `surface/table-hover`, `surface/table-row-highlight`,
 `surface/row-active`, `accent/highlight`, `accent/system-blue`, `accent/magenta`,
@@ -1897,19 +1912,26 @@ What this means when building a component or screen (success criterion in bracke
   [1.4.4, 1.4.10]; text spacing overrides don't break layouts [1.4.12].
 
 Known gaps against this standard (found in earlier work, not yet fixed):
-- `boss-color-border-focus` is below the 3:1 floor on white (noted in `tokens.json`); it is kept exact from the code
-  source, so fixing it is a code change for the dev team.
-- **Green text fails text contrast (found 2026-11-17, BOPD-42 Period close designs).** `color/text/success`
-  resolves to (0, 0.663, 0.365), the same as green/50: 3.07:1 on white and 2.52:1 on the grey `E8E8EE`,
-  below the 4.5:1 text floor [1.4.3]. The Primitives have no green that passes as text (green/40 is 3.8:1,
-  green/90 is 1.25:1). Fix needed in the library: a darker `color/text/success` (same approach as the darker
-  danger and warning text roles), likely a new green primitive around green/30. Interim handling in the
-  Period close designs (Figma file `EqTRvuzLa6XppX82bd613h`, round-2 sections): the green Outlined badge keeps
-  its green border and icon (3.07:1 meets the 3:1 non-text rule [1.4.11]) and its label uses `color/text/primary`
-  (17.56:1 on white). Applied to the "AP: Open" and "GL: Open" badges on the location view, group view, GL
-  transactions page and State pattern. **Still failing, not yet changed:** other green outlined text ("Nothing
-  blocking", "Ended 03/31/2027") and the filled green "Passing" badges (white text on green, 3.07:1). Exception
-  recorded; these must be fixed once the token is darkened, before the screens are handed off.
+- ~~`boss-color-border-focus` below 3:1 on white~~ Fixed 2026-12-03 (BOPD-1569 in code, BOPD-2252 in Figma): light
+  mode focus is navy. The `Focus/Ring` halo (`#49a4da`, 0.3) is unchanged and is not the 3:1 indicator.
+- ~~**Green text fails text contrast (found 2026-11-17, BOPD-42 Period close designs).**~~ **Fixed in Figma
+  2026-12-07.** `color/text/success` (Light) was green/50 `#00a95d`: 3.07:1 on white, 2.52:1 on `E8E8EE` [1.4.3].
+  Added primitive `green/30` `#00703e` and pointed Light `color/text/success` at it (Dark unchanged, green/90),
+  the same approach as the darker danger and warning text roles. Measured on Badge (`1528:4591`, live read):
+  Filled and Filled-Outlined labels 4.95:1 on green/90, Outlined 6.2:1 on white (5.08:1 on `E8E8EE`, computed).
+  Applies to every use of `color/text/success` (callouts, field messages). `color/icon/success` and
+  `color/border/success` stay green/50 (3.07:1 meets the 3:1 non-text rule [1.4.11]). **Still open:**
+  (1) the library must be published before other files pick it up; (2) code is unchanged (`$brand-green` and
+  `tokens.json` still `#00a95d`), as with danger and warning; (3) after publish, revert the interim
+  `color/text/primary` labels on the "AP: Open" / "GL: Open" badges in the Period close file
+  (`EqTRvuzLa6XppX82bd613h`) and recheck "Nothing blocking" and "Ended 03/31/2027".
+- **Badge Accent appearance fails text contrast (found 2026-12-07, exception recorded).** Accent puts
+  `color/text/on-filled` (white) on `color/bg/{intent}/default`: Success 3.07:1, Warning 2.32:1, Danger 4.05:1
+  (computed from the bound primitives), all below 4.5:1 [1.4.3]. The badge text is 12px, so the large-text 3:1
+  rule does not apply. Fixing it needs either darker status fills or dark text on them, which would also change
+  buttons and callouts that share those fills, so it needs a design decision (Liz Cole). Until then, don't use
+  Accent badges for Success, Warning or Danger in screens being handed off; use Filled or Outlined, which pass.
+  The Period close "Passing" badges (white on green) fall under this.
 
 ---
 
