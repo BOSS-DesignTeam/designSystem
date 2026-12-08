@@ -227,6 +227,14 @@ reference example for future doc-page authors, but it's currently unreachable in
 
 ## In Progress — Designer
 
+- **App Sidebar (left nav)** — `orderly-sidebar-navigation` (custom, no WA equivalent; app shell on every screen) · No Figma ticket.
+  Figma build 2026-12-07 on page "App Sidebar (Steve)" `5786:2` (WIP section), moved from the Commissary file's local "App shell
+  components" (`n0ZdNXwy0ane0KTHdsaVMS` `14:384`) and checked against RestaurantUI `orderlySidebarNavigation` + `Menu.service.ts`.
+  **App sidebar** `5788:850`: Layout = Sub nav open / Labels (200px) / Collapsed (60px); Heading icon + Heading text props; sub-nav rows
+  are exposed Sub nav item instances. Parts: **Sidebar / Module item** `5786:36` and **Sidebar / Sub nav item** `5786:15`
+  (State Default / Hover / Selected / Focus). Uses DS Button, Icon Button, Single Select and Divider. Logo is still the old library's
+  Back Office Logo. Open (page To-Do `5789:390`): DS 0.1 Logo, real restaurant picker, Recipe Costing icon, Help / Account as their own
+  components, WCAG 1.4.11 exception on the Selected cue (orange 1.8:1, kept to match code). Not published; Commissary file not swapped.
 - **Date Input / DatePicker + Financial Calendar Range** — `wa-date-input` + `wa-date-picker` (Pro) · Dev:
   [BOPD-921](https://diningalliance.atlassian.net/browse/BOPD-921) (v1 = Single + Range; week / period / year modes are v2). No Figma ticket.
   Figma build 2026-10-09 on page "Date Input (Steve)" `5200:162`, rebuilt to the WA spec and covering every option
