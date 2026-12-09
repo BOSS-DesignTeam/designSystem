@@ -157,7 +157,7 @@ Verified 2026-09-23 against both `BOSS-Design-System-Project-Brief.md`'s Figma b
 entries (see the "In Progress — Dev" section). **Re-verified 2026-10-19** against the saved qe2
 style guide v2 sidebar and the live Figma 0.1 page list (see the sync audit above).
 
-- Badge — 2026-12-07: Success label contrast fixed in Figma (`color/text/success` Light → new `green/30`; Filled/Filled-Outlined 4.95:1, Outlined 6.2:1). Library not yet published. Accent (white on status fill) still fails for Success, Warning and Danger; exception recorded in the brief's "Accessibility standard" known gaps, pending Liz Cole
+- Badge — 2026-12-09: **one look only, Filled + Pill** (Steve's decision). Badge set `1528:4591` cut from 40 variants to 5 (`Intent` = Brand / Success / Warning / Danger / Neutral); the Appearance and Pill properties are gone, 52 local instances swapped first. All five pass text contrast (4.68–14.39:1), so the Accent contrast exception is closed. Library not yet published; Code Connect and the code still expose the old options. Code plan: `BADGE-FILLED-PILL-CODE-PLAN.md`. (2026-12-07: Success text moved to `green/30`.)
 - Button (Orderly) — Figma Appearance renamed 2026-10-13 to match the code: accent (was Filled), outlined, plain, link (was Accent); published 2026-10-14
 - Checkbox
 - Divider
