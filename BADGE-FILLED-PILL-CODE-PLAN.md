@@ -19,7 +19,7 @@ Figma, Back Office Design System 0.1, [Badge set `1528:4591`](https://www.figma.
   `color/text/primary`), no border, `radius/full`.
 - Figma text contrast (live read 2026-12-09): Brand 8.99:1, Success 4.95:1, Warning 4.68:1, Danger 5.68:1,
   Neutral 14.39:1. All pass WCAG 2.1 AA 1.4.3. This also closes the "Badge Accent fails contrast" exception.
-- **Library not yet published.** Until Steve publishes DS 0.1, other Figma files still see the old 40-variant set.
+- **Library published 2026-12-09.**
 
 ## Goal for the code session
 
@@ -144,7 +144,6 @@ and callouts too), and note it in the PR.
 ## Out of scope / follow-ups
 
 - Publishing DS 0.1 (Steve's step in Figma), then refreshing Code Connect.
-- Figma screens in other files that still use Accent / Outlined / Filled-Outlined badges (e.g. the
-  BOPD-42 Period close epic file's Period Status Badge, which drew states with appearance only). After
-  publish those instances must be swapped to Filled pill, and any state that was told apart by
-  appearance alone needs a different cue (icon or label).
+- Figma screens in the Period close files: **done 2026-12-09.** Both files (`zbs8jTlxXJzIXwFhJE0G8b`,
+  `EqTRvuzLa6XppX82bd613h`) now use the Filled pill keys with icons off; Period Status Badge states differ by label
+  only. Each file must still accept the DS 0.1 library update to pick up the new padding.
