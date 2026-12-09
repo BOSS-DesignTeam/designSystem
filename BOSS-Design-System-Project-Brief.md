@@ -1350,8 +1350,8 @@ and `/hover`, `color/text/warning`, `color/border/warning`, `color/icon/warning`
 - **Checkbox (`447:306`) checked and indeterminate fill = `color/bg/warning/default`** (not even the control
   token), with a white check (2.32:1); unchecked border `#d3d8e0` (1.43:1). Fails 1.4.11 the same way Radio did.
   Same on `Checkbox/Checked/Focus` (`1100:6`, Tabbing Focus State Guidelines page). **Fixed same day** (see the Checkbox section).
-- **Badge (`1528:4591`) Warning Accent:** white text on `#fa9016`, 2.32:1, fails 1.4.3. Warning Filled-Outlined
-  (`text/warning` `#a85800` on `#fff2df`, 4.7:1) passes.
+- **Badge (`1528:4591`) Warning:** resolved 2026-12-09. Accent (white on `#fa9016`, 2.32:1) was removed; the only
+  look left is Filled (`text/warning` `#a85800` on `#fff2df`, 4.68:1), which passes.
 - Warning icons / borders at `#fa9016` on white (2.32:1, under 3:1): Callout (`1621:156`), Toast Item (`4384:162`,
   icon, accent bar, progress ring), Field Message (`5326:21185`, icon; its text uses `text/warning` and passes).
   The text carries the meaning in each, so the icon is supplementary, but a stronger `icon/warning` would remove doubt.
@@ -1925,13 +1925,14 @@ Known gaps against this standard (found in earlier work, not yet fixed):
   `tokens.json` still `#00a95d`), as with danger and warning; (3) after publish, revert the interim
   `color/text/primary` labels on the "AP: Open" / "GL: Open" badges in the Period close file
   (`EqTRvuzLa6XppX82bd613h`) and recheck "Nothing blocking" and "Ended 03/31/2027".
-- **Badge Accent appearance fails text contrast (found 2026-12-07, exception recorded).** Accent puts
-  `color/text/on-filled` (white) on `color/bg/{intent}/default`: Success 3.07:1, Warning 2.32:1, Danger 4.05:1
-  (computed from the bound primitives), all below 4.5:1 [1.4.3]. The badge text is 12px, so the large-text 3:1
-  rule does not apply. Fixing it needs either darker status fills or dark text on them, which would also change
-  buttons and callouts that share those fills, so it needs a design decision (Liz Cole). Until then, don't use
-  Accent badges for Success, Warning or Danger in screens being handed off; use Filled or Outlined, which pass.
-  The Period close "Passing" badges (white on green) fall under this.
+- **Badge Accent contrast: resolved 2026-12-09 by removing Accent.** Accent put white on
+  `color/bg/{intent}/default` and failed 1.4.3 (Success 3.07:1, Warning 2.32:1, Danger 4.05:1; 12px text, so no
+  large-text allowance). Steve decided badges have **one look only: Filled + Pill**. The Badge set now has 5
+  variants (`Intent` = Brand / Success / Warning / Danger / Neutral; the Appearance and Pill properties are gone),
+  all passing: Brand 8.99:1, Success 4.95:1, Warning 4.68:1, Danger 5.68:1, Neutral 14.39:1 (live read of bound
+  variables). Screens in other files that use Accent, Outlined or Filled-Outlined badges (e.g. the Period close
+  "Passing" badges and Period Status Badge) must be swapped to Filled after the library is published; a state told
+  apart by appearance alone needs another cue (icon or label). Code follow-up: `BADGE-FILLED-PILL-CODE-PLAN.md`.
 
 ---
 
