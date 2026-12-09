@@ -1928,7 +1928,7 @@ Known gaps against this standard (found in earlier work, not yet fixed):
 - **Badge Accent contrast: resolved 2026-12-09 by removing Accent.** Accent put white on
   `color/bg/{intent}/default` and failed 1.4.3 (Success 3.07:1, Warning 2.32:1, Danger 4.05:1; 12px text, so no
   large-text allowance). Steve decided badges have **one look only: Filled + Pill**. The Badge set now has 5
-  variants (`Intent` = Brand / Success / Warning / Danger / Neutral; the Appearance and Pill properties are gone),
+  variants (`Intent` = Brand / Success / Warning / Danger / Neutral; the Appearance, Pill and start/end icon properties are gone; text only),
   all passing: Brand 8.99:1, Success 4.95:1, Warning 4.68:1, Danger 5.68:1, Neutral 14.39:1 (live read of bound
   variables). Screens in other files that use Accent, Outlined or Filled-Outlined badges (e.g. the Period close
   "Passing" badges and Period Status Badge) must be swapped to Filled after the library is published; a state told

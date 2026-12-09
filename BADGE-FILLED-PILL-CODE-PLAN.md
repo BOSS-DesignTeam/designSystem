@@ -12,8 +12,9 @@ Filled-Outlined, Outlined and square corners (Pill=False) are gone.
 Figma, Back Office Design System 0.1, [Badge set `1528:4591`](https://www.figma.com/design/B5j3nfocmShiBwqwy9dNXg/Back-Office-Design-System-0.1?node-id=1528-4591):
 
 - 5 variants, one variant property: `Intent` = Brand / Success / Warning / Danger / Neutral (default Brand).
-- The `Appearance` and `Pill` properties no longer exist. Other properties unchanged: Label, Show Start Icon /
-  Start Icon, Show End Icon / End Icon, Show Pulse, Show Bounce.
+- The `Appearance` and `Pill` properties no longer exist. **Also removed (same day, Steve): the start and end
+  decorations** (Show Start Icon / Start Icon / Show End Icon / End Icon); badges are text only. Remaining
+  properties: Intent, Label, Show Pulse, Show Bounce.
 - Look: tint background `color/bg/{intent}/subtle`, text `color/text/{intent}` (Neutral uses
   `color/text/primary`), no border, `radius/full`.
 - Figma text contrast (live read 2026-12-09): Brand 8.99:1, Success 4.95:1, Warning 4.68:1, Danger 5.68:1,
@@ -43,7 +44,10 @@ which this likely won't: probably ~20 files).
 - Remove `classForCustomColor` and the `ColoredClassNames` type, and the
   `wa-badge.brand-lightest-blue-background` rule in `badge.scss`. Its only job was a brand-subtle
   background, which is now just `variant="brand"` (see call sites below).
-- Keep `attention`, `badgeText`, `badgeIcon`, `projectContent`.
+- Remove `badgeIcon` (text-only badges): drop the `@if (badgeIcon())` `<fa-icon>` in `badge.html`, the
+  `.two-item-badge` icon/text layout in `badge.scss` if nothing else needs it, and the `IconDefinition` import.
+- Keep `attention`, `badgeText`, `projectContent`. `projectContent` stays for rich text, but don't project
+  `<fa-icon slot="start|end">` into it; say so in the style guide doc.
 
 Removing the inputs makes any leftover `appearance=` / `[pill]=` / `[classForCustomColor]=` a compile
 error, which is the point: the build finds anything this list misses.
@@ -54,7 +58,10 @@ It calls `instance.getEnum('Appearance', …)` and `instance.getEnum('Pill', …
 gone in Figma, so the file is broken against the current library.
 
 - Delete the `appearance` and `isPill` blocks and remove them from the `attributes` template.
-- Keep `Intent` → `variant`, Pulse/Bounce → `attention`, the start/end icon logic.
+- Delete the icon logic too: `toIconName`, `startIcon` / `endIcon` (they call `getBoolean('Show Start Icon')`
+  etc., which no longer exist), the projected `fa-icon` example and the conditional `FaIconComponent` import.
+  The example becomes a single `<badge … [badgeText]="…" />`.
+- Keep `Intent` → `variant`, Label → `badgeText`, Pulse/Bounce → `attention`.
 - Publish/refresh the mapping the same way it was first published (Figma Code Connect CLI), after the
   DS 0.1 library is published.
 
@@ -65,7 +72,8 @@ the change; check them in the app.
 
 | File | Today | After |
 |---|---|---|
-| `assistant/assistant-message/assistant-action-plan.component.html:4, :17` | filled, square | drop `appearance`; now pill |
+| `assistant/assistant-message/assistant-action-plan.component.html:4, :17` | filled, square, `[badgeIcon]` | drop `appearance` and `[badgeIcon]`; now pill, **no icon**. Remove the `icon` field from the badge/stepBadge models in the component `.ts` if nothing else reads it |
+| `pages/inventory/inventoriesOverview/InventoriesOverview.component.ts:276` | `badgeIcon: triangleExclamationRegular` when under adjustment | drop `badgeIcon` from that config (and from the type/template that passes it to `<badge>`). Check the label alone still says "under adjustment" clearly; it now carries the meaning |
 | `assistant/assistant-panel/assistant-panel.component.html:87` | brand **accent** pill (new replies count) | drop `[pill]`; **look changes**: solid blue → tint |
 | `components/boss-document-strip/boss-document-strip.component.html:18` | danger **accent**, square ("PDF" tile badge) | **look changes**: solid red → tint, pill. Check it still reads on the tile; `.document-tile-badge` may position it |
 | `pages/bankReconciliation/drawers/dismissedMatchesDrawer/dismissedMatchesDrawer.html:5` | filled neutral | drop `appearance`; now pill |
@@ -83,19 +91,25 @@ the change; check them in the app.
 Find any added since this was written:
 
 ```bash
-git grep -n -E "<badge[ >]" -- 'RestaurantUI/src/**' | grep -E "appearance|pill|classForCustomColor"
+git grep -n -E "<badge[ >]" -- 'RestaurantUI/src/**' | grep -E "appearance|pill|classForCustomColor|badgeIcon"
+git grep -n "badgeIcon" -- 'RestaurantUI/src/**'
 ```
+
+Note: `assistant-panel.component.html:87` has `slot="end"` on the `<badge>` itself. That places the badge in
+a button's end slot; it is not a badge decoration and stays.
 
 ## 4. Style guide v2 docs page — `pages/style-guide-v2/components/badge/`
 
 - `badge-doc.component.html`: delete the "Appearance" gallery (lines ~14–20) and the "Pill vs square"
-  gallery (~30–37); drop `[pill]="true"` from the remaining examples. Add one line of guidance:
-  "Badges have one look: filled, pill. Choose the intent for meaning; Neutral when it's just a label."
+  gallery (~30–37), and any start/end icon example; drop `[pill]="true"` and `[badgeIcon]` from the remaining
+  examples. Add one line of guidance: "Badges have one look: filled, pill, text only. Choose the intent for
+  meaning; Neutral when it's just a label."
+- `badge-doc.component.ts`: remove `badgeIcon` from the inputs table and the `projectContent` description.
 - `badge-doc.component.ts`: drop the `appearances` array; update `basicExampleCode`
   (`'<badge badgeText="New" variant="success" />'`); narrow `variants` to the 5 intents if the type changes.
 - The old v1 style guide (`pages/styleGuide/styleGuide.html:237–248`, `StyleGuide.component.ts:1277–1283`)
-  only uses `[pill]` and a stale `variant="primary"` / `[pulse]` in a code string. Drop `[pill]`, so it
-  compiles. Don't spend more time there.
+  uses `[pill]` and `[badgeIcon]` (and a stale `variant="primary"` / `[pulse]` in a code string). Drop
+  `[pill]` and `[badgeIcon]` so it compiles. Don't spend more time there.
 
 ## 5. AdminUi `boss-badge` (decide first: in or out of scope)
 
@@ -103,7 +117,7 @@ git grep -n -E "<badge[ >]" -- 'RestaurantUI/src/**' | grep -E "appearance|pill|
 optional, `wa-badge[appearance='outlined']` style). ~20 call sites, mostly `pill`, all on the accent
 default; `pages/style-guide/style-guide.component.html:136` shows an appearance gallery. AdminUi is
 the internal admin tool, not Back Office. **Ask Steve whether the rule applies there** before touching it;
-if yes, do the same changes (hard-code filled + pill, remove `appearance`/`pill` inputs, drop the
+if yes, do the same changes (hard-code filled + pill, remove `appearance`/`pill` inputs and any start/end icon use, drop the
 outlined style, drop `pill` from call sites) in a separate commit.
 
 ## 6. Contrast check in code (WCAG 2.1 AA, required)
