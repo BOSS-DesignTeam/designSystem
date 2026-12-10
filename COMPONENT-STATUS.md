@@ -160,6 +160,7 @@ entries (see the "In Progress — Dev" section). **Re-verified 2026-10-19** agai
 style guide v2 sidebar and the live Figma 0.1 page list (see the sync audit above).
 
 - Badge — 2026-12-09: **one look only, Filled + Pill** (Steve's decision). Badge set `1528:4591` cut from 40 variants to 5 (`Intent` = Brand / Success / Warning / Danger / Neutral); the Appearance and Pill properties are gone, 52 local instances swapped first. Start/end icons removed too (text only; Status Row badges lost their icons, labels carry the meaning). All five pass text contrast (4.68–14.39:1), so the Accent contrast exception is closed. Library published 2026-12-09. Period close Figma files swapped the same day: epic file `zbs8jTlxXJzIXwFhJE0G8b` (Period Status Badge set `12:240` rebuilt as Neutral text-only, 156 screen instances swapped) and Period close file `EqTRvuzLa6XppX82bd613h` (446 instances swapped, the 43 interim `color/text/primary` labels on AP/GL: Open reset to `color/text/success`). Overdue is the one coloured state: its inner badge is Intent=Danger (2026-12-09, Steve's call; Danger text 5.68:1), every other state stays Neutral. Both files still need to accept the library update. Code Connect and the code still expose the old options. Code plan: `BADGE-FILLED-PILL-CODE-PLAN.md`. (2026-12-07: Success text moved to `green/30`.)
+  **Padding fixed 2026-12-10 to match the code (WebAwesome badge CSS):** top/bottom 8 → 2.5, left/right 32 → 7.5 on all five variants (label now 50×19, was 99×30; set resized to 590×67). New Spacing tokens `spacing/badge-y` = 2.5 (`VariableID:5823:2`) and `spacing/badge-x` = 7.5 (`VariableID:5823:3`), scoped Gap, bound on the variants. About 29 Badge instances on the Badge page resized by themselves; instances on other pages not scanned. **Library needs publishing** before the Period close files pick it up.
 - Button (Orderly) — Figma Appearance renamed 2026-10-13 to match the code: accent (was Filled), outlined, plain, link (was Accent); published 2026-10-14
 - Checkbox
 - Divider
@@ -376,6 +377,12 @@ of these are "doesn't exist," only "no dev work actively happening on a style-gu
   Disabled, Medium only, plus a new Radio Button building block; page `4754:162`, Base Components
   section). WA: `wa-radio-group` + `wa-radio appearance="button"`. Figma story: [OR-13675](https://diningalliance.atlassian.net/browse/OR-13675) · Dev: OR-11860. The
   existing Radio (Complete above) covers the single-radio atom only.
+  2026-12-07: Radio Group (set `4754:381`) now shows 2 to 7 options in all 8 variants. Option 1 and
+  Last Option (the old Option 3, renamed) are always shown; booleans With Option 2 (default on) to
+  With Option 6 (default off) show the ones in between, so the default is still 3. Button ends stay
+  rounded at every count. Examples frame on the page: "Radio Group — option count examples
+  (2026-12-07)". Not published yet. The Brand Blue proposal (page `5689:2`) is now redundant.
+  2026-12-08: Last Option's default label changed from "Option 3" to "Last option" (Steve).
 - **File Upload** — design done 2026-10-07 (File Upload: State Default/Dragging/Disabled × Files
   Blank/With Files, plus a File Upload Row building block; Medium only; page `5012:162`, Base
   Components section). WA: `wa-file-input` (Pro, not in the kit; built from the old library's File
