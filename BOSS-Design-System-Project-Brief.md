@@ -1936,6 +1936,20 @@ Known gaps against this standard (found in earlier work, not yet fixed):
 
 ---
 
+## Destructive actions and the Danger button (rule, 2026-12-10)
+
+Where a screen has a confirmation or several actions side by side (dialog footer, drawer header, bulk-action
+bar), **the primary action is always the non-destructive one**. The destructive action (Delete, Remove, Cancel
+order) is never the primary button, so the solid red Danger button is not needed in normal designs. If a
+destructive action needs its own button it is a secondary one, in the outlined style (an outlined Danger variant if
+the team adds one; until then an outlined Brand Button). Example: Edit rule drawer, "Delete rule" is outlined and
+Save is the primary.
+
+Why: the DS 0.1 Danger button (Appearance=accent only) fails WCAG 2.1 AA in its Default and Loading states, white
+on `#FA1616` (`color/bg/danger/default`) is 4.05:1 against the 4.5:1 needed for 12-20px regular text (live read and
+calculation, 2026-12-10; Hover `#E60C0C` passes at 4.75:1). The rule keeps screens clear of that gap. The DS fix
+only matters if someone later uses solid Danger; a ticket was not opened.
+
 ## Dialog, drawer or page (draft standard, 2026-11-19)
 
 **Status: draft, not yet agreed.** Written from the Check Delivery (Self-Print) review (Figma file
