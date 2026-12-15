@@ -440,10 +440,18 @@ outer padding (`spacing/1`, as Input already used), so both are 80px overall wit
 | Padding | `padding/control/l` | 20px |
 | Padding | `padding/control/xl` | 24px |
 
-### Text styles (9 total)
-All Roboto. Heading/1 (36px/42px Regular — was 34px, synced to code 2026-10-05), Heading/3 (20px/Medium), Subtitle/1 (16px/Medium), Subtitle/2 (14px/Medium), Body/1 (16px/Regular), Body/2 (14px/Regular), Label/Button (14px/Medium), Caption (12px/Regular), Column Header (12px/Medium).
+### Text styles (10 total)
+All Roboto. Heading/1 (36px/42px Regular — was 34px, synced to code 2026-10-05), Heading/3 (20px/Medium), Subtitle/1 (16px/Medium), Subtitle/2 (14px/Medium), Body/1 (16px/Regular), Body/2 (14px/Regular), Label/Button (14px/Medium), Caption (12px/Regular), Column Header (12px/Medium), Page Header (16px/24px Regular, 0.08px, upper case).
 
-**Typography sync (2026-10-05, verified live).** All 9 styles are bound to the `Typography`
+**Page Header (added 2026-12-15, verified live).** Style `S:802c2bb7742146f744b7f833b1674331cf14ac89` (key
+`802c2bb7742146f744b7f833b1674331cf14ac89`) for the app-shell page/module header ("TRANSFERS" next to the module
+icon), coloured `color/text/secondary`. Bound to the same `Typography` variables as Body/1 (`font-family/body`,
+`font-weight/normal`, `font-size/m`, `line-height/m`, `letter-spacing/body-1`); the style itself carries
+text case UPPER, so screens need no case override (applying Body/1 and then setting upper case detaches the
+style). Code has no `--boss-font-page-header` role yet: it is body-1 + `text-transform: uppercase`. Specimen
+row `5832:3` added to the Foundations Typography section. Needs a library publish before other files can use it.
+
+**Typography sync (2026-10-05, verified live).** All 9 styles (at the time) are bound to the `Typography`
 variable collection. Checked against RestaurantUI `_text.scss` (`--boss-font-*`): 8 already matched
 on size, line height, weight and letter spacing. Only Heading/1 differed — `font-size/2xl`
 (`4740:174`, used by Heading/1 only) changed 34→36. Foundations page now has a **Typography**
