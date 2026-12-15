@@ -1950,6 +1950,17 @@ on `#FA1616` (`color/bg/danger/default`) is 4.05:1 against the 4.5:1 needed for 
 calculation, 2026-12-10; Hover `#E60C0C` passes at 4.75:1). The rule keeps screens clear of that gap. The DS fix
 only matters if someone later uses solid Danger; a ticket was not opened.
 
+## Blocked actions explain on click (rule, 2026-12-15)
+
+An action the user can't take right now is **never disabled and never hidden**. It stays visible and enabled,
+and clicking it explains why it's blocked and what to do (a dialog, a toast or an inline message, whichever fits the
+screen). Example: on a transfer whose ITR is blocked, the ITR button is still there, and clicking it says why.
+This replaces the earlier split where actions blocked by permissions were hidden. Decided by Steve on the Transfers
+redesign (Figma `YZHnMGcrZk9GfrxwYvzAgx`), set as the standard from now on.
+
+Why: a disabled button can't say why it's disabled (poor for keyboard and screen-reader users, and low-contrast
+disabled styles), and a hidden one leaves users looking for a feature they were told exists.
+
 ## Dialog, drawer or page (draft standard, 2026-11-19)
 
 **Status: draft, not yet agreed.** Written from the Check Delivery (Self-Print) review (Figma file
