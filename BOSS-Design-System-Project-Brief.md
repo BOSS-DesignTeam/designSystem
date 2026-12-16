@@ -1739,19 +1739,20 @@ child (accent bars, dividers) needs to track a hug-sized sibling.
   (which also had a bold header line; **not modeled**, user decision). WA's own CSS centers the icon and
   close button vertically in a taller toast, which is what the Figma layout does.
 - **Structure:** in all 5 variants the `Message` text moved into a new vertical `Body` frame
-  (`spacing/2` gap) with an `Actions` row under it: `Primary Action` (Button, label "Action") and
-  `Secondary Action` (Button, label "Dismiss"). Both are exposed instances.
-- **Action buttons are Plain (tertiary) only (decided 2026-12-16, [BOPD-861](https://diningalliance.atlassian.net/browse/BOPD-861)):**
-  both actions in all 5 variants are Button Brand / plain / Small. Never Accent (primary) or Outlined:
-  brand colour is reserved for the single primary action on a screen, and a toast is never that.
-  (Before this they were Brand / accent and Brand / outlined.) Contrast, from a live read of the bound
+  (`spacing/2` gap) with an `Actions` row under it holding one exposed Button instance, `Action`.
+- **One action only, Plain (tertiary) (decided 2026-12-16, [BOPD-861](https://diningalliance.atlassian.net/browse/BOPD-861)):**
+  the `Action` button in all 5 variants is Button Brand / plain / Small. Never Accent (primary) or Outlined:
+  brand colour is reserved for the single primary action on a screen, and a toast is never that. The
+  second "Dismiss" button (nodes `5021:168/178/188/198/208`) and its `Secondary Action` boolean were
+  deleted at Steve's request; the close button already dismisses, and a second choice belongs in a dialog.
+  (Before this the toast had Primary Action Brand / accent and Secondary Action Brand / outlined.) Contrast, from a live read of the bound
   variables: `color/text/button/brand-default` #23408F on `color/surface/default` white is about 9.5:1,
   and on the hover fill `color/bg/button/brand-subtle-hover` #C8CFE3 about 6.1:1, both passing AA. Button
-  has no Focus state, so the focus indicator is still open in BOPD-2126. Dev (BOPD-916): render toast
-  actions as `appearance="plain"`.
+  has no Focus state, so the focus indicator is still open in BOPD-2126. Dev (BOPD-916): a toast takes at
+  most one action, rendered as `appearance="plain"`.
 - **New component properties:** `Actions` (BOOLEAN, default false, so every existing toast is unchanged
-  at 360x58) and `Secondary Action` (BOOLEAN, default true). `Message` kept its property link.
-- Three example toasts (Brand, Success with one action, Danger) sit under the variant row.
+  at 360x58; 360x94 with the action on). (`Secondary Action` BOOLEAN removed 2026-12-16.) `Message` kept its property link.
+- Three example toasts (Brand, Success, Danger, one Plain action each) sit under the variant row.
 
 ---
 
