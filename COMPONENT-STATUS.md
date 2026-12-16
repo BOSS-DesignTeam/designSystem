@@ -399,7 +399,9 @@ of these are "doesn't exist," only "no dev work actively happening on a style-gu
   ("Add Trailing Icon…"/"Add Close icon…") read as Figma-side component edits, not RestaurantUI
   doc-page tickets — don't mistake those for dev progress on this item. **Action Toast
   ([OR-13630](https://diningalliance.atlassian.net/browse/OR-13630)) designed 2026-10-07** as an `Actions` option on this Toast Item (one or two small
-  Buttons under the message), so it is no longer a separate not-started item.
+  Buttons under the message), so it is no longer a separate not-started item. **Action buttons
+  changed to Plain (tertiary) only on 2026-12-16** ([BOPD-861](https://diningalliance.atlassian.net/browse/BOPD-861)): Brand / plain / Small in all 5 variants,
+  never Accent or Outlined. Focus indicator still open in BOPD-2126.
 - **Accordion** — design done 2026-07-30. **Discrepancy, needs a status check:** OR-13005 shows
   `Ready For Prod` in Jira (which usually means dev is finished, just not deployed), but Accordion
   is not actually in `style-guide-v2.nav.ts` on `master`. Don't trust that ticket's status at face
